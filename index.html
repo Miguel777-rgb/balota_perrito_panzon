@@ -3,737 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17152b">
-  <title>Balotario · Metodología de la investigación</title>
-  <style>:root {
-  color-scheme: dark;
-  --bg: #101020;
-  --panel: #1b1b32;
-  --raised: #23223e;
-  --line: #363453;
-  --ink: #f7f5ff;
-  --muted: #b0acc8;
-  --lavender: #ccbcff;
-  --violet: #a88bff;
-  --violet-deep: #2c214e;
-  --lime: #c8fb76;
-  --orange: #ffbe8d;
-  --mint: #a1f3d4;
-  --ease: cubic-bezier(.18,.75,.26,1);
-  --radius: 25px;
-  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
-  font-size: 16px;
-}
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body {
-  min-width: 280px;
-  min-height: 100vh;
-  margin: 0;
-  overflow-x: clip;
-  background:
-    radial-gradient(ellipse at 20% 0%, #2c1f4c 0%, transparent 43%),
-    radial-gradient(ellipse at 96% 17%, #152d39 0%, transparent 39%),
-    var(--bg);
-  color: var(--ink);
-}
-button, select { color: inherit; font: inherit; }
-button { cursor: pointer; }
-button:disabled { cursor: default; opacity: .37; }
-button, select { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, select:focus-visible, [tabindex="-1"]:focus-visible {
-  outline: 3px solid var(--lime);
-  outline-offset: 4px;
-}
-button:not(:disabled) { transition: background-color .15s, border-color .15s, transform .15s var(--ease), box-shadow .15s; }
-button:not(:disabled):active { transform: translateY(2px) scale(.985); }
-h1, h2, p, ul { margin: 0; }
-.wrap { width: min(1140px, calc(100% - 64px)); margin-inline: auto; }
-.muted { color: var(--muted); }
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.site-head { border-bottom: 1px solid #bcb0ff24; }
-.site-head .wrap { min-height: 68px; display: flex; align-items: center; gap: 12px; }
-.brand-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  aspect-ratio: 1;
-  border-radius: 10px;
-  background: var(--violet);
-  color: #211439;
-  box-shadow: 0 0 22px #a88bff40;
-}
-.brand-mark::before, .brand-mark::after {
-  position: absolute;
-  width: 12px;
-  height: 16px;
-  border: 1.7px solid currentColor;
-  border-radius: 3px;
-  content: "";
-}
-.brand-mark::before { transform: translateX(-3px) rotate(-17deg); }
-.brand-mark::after { background: var(--violet); transform: translateX(3px) rotate(13deg); }
-.brand-name { font-weight: 800; letter-spacing: -.03em; }
-.header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-.site-tag { color: var(--muted); font-size: .84rem; }
-.sound { min-height: 40px; }
-.sound[aria-pressed="true"] { color: var(--lime); border-color: #a7dd624f; background: #293423; }
-
-.page { padding-block: 36px 37px; }
-.intro { margin-bottom: 25px; }
-.intro h1 {
-  max-width: 950px;
-  font-size: clamp(2.05rem, 5.4vw, 4.3rem);
-  line-height: .99;
-  font-weight: 850;
-  letter-spacing: -.065em;
-  text-wrap: pretty;
-}
-.intro h1 span { color: var(--lavender); }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; gap: 22px; }
-.study { min-width: 0; }
-.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.modes {
-  display: flex;
-  gap: 3px;
-  padding: 4px;
-  background: #17162a;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-}
-.mode, .utility, .block-option, .control, .grade, .hint { font-weight: 750; }
-.mode {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font-size: .84rem;
-  white-space: nowrap;
-}
-.mode[aria-pressed="true"] { color: var(--lavender); background: #332755; border-color: #584280; }
-.utility {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0 12px;
-  background: var(--panel);
-  color: var(--ink);
-  white-space: nowrap;
-  font-size: .83rem;
-}
-.shuffle { min-height: 44px; }
-.shuffle[aria-pressed="true"] { color: var(--lavender); background: #332755; border-color: #584280; }
-.symbol { font-size: 1.15em; line-height: 1; }
-.block-select { display: none; }
-
-.round-track {
-  display: grid;
-  grid-template-columns: auto minmax(50px, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-  color: var(--muted);
-  font-size: .77rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 750;
-}
-.round-track > :first-child { color: var(--lavender); }
-.steps { display: flex; gap: 5px; }
-.step { flex: 1 1 0; height: 6px; border-radius: 5px; background: #3b3654; }
-.step[data-state="known"] { background: var(--lime); box-shadow: 0 0 8px #b8f06250; }
-.step[data-state="review"] { background: var(--orange); }
-.step[data-active="true"] { outline: 1px solid #af92f1; outline-offset: 2px; }
-.position { min-height: 22px; display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
-.block-label { min-width: 0; color: var(--muted); font-size: .8rem; font-weight: 700; line-height: 1.35; }
-.card-count { flex: none; margin-left: auto; color: var(--lavender); font-size: .79rem; font-weight: 750; font-variant-numeric: tabular-nums; }
-
-.deck {
-  position: relative;
-  isolation: isolate;
-  perspective: 1350px;
-  touch-action: pan-y;
-  transform: translateX(var(--drag, 0px)) rotate(var(--tilt, 0deg));
-  transition: transform .21s var(--ease);
-  cursor: pointer;
-}
-.deck.dragging { transition: none; }
-.deck::before, .deck::after {
-  position: absolute;
-  inset: 14px 11px -7px;
-  z-index: -1;
-  border: 1px solid #534270;
-  border-radius: var(--radius);
-  background: #241b3c;
-  content: "";
-}
-.deck::before { inset: 24px 23px -13px; background: #1e192f; border-color: #3b3155; }
-.deck[data-face="answer"]::after { background: #192e36; border-color: #32515a; }
-.deck[data-face="answer"]::before { background: #17282e; border-color: #293f47; }
-.card {
-  display: grid;
-  transform-style: preserve-3d;
-  transition: transform .43s var(--ease);
-}
-.deck[data-face="answer"] .card { transform: rotateY(180deg); }
-.deck.instant .card { transition: none; }
-.face {
-  position: relative;
-  grid-area: 1/1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 331px;
-  padding: clamp(24px, 3.5vw, 39px);
-  overflow: hidden;
-  border: 1px solid;
-  border-radius: var(--radius);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.face[aria-hidden="true"] { pointer-events: none; user-select: none; }
-.front {
-  justify-content: space-between;
-  border-color: #70559f;
-  background:
-    radial-gradient(ellipse at 91% 101%, #62419a8a, transparent 47%),
-    linear-gradient(135deg, #3b2b68, #271c47 70%);
-  box-shadow: inset 0 1px 0 #c6a7ff38;
-}
-.front::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(40%, 286px);
-  height: 90%;
-  background:
-    radial-gradient(circle at 100% 93%, transparent 92px, #cbb0ff66 93px, transparent 94px,
-      transparent 124px, #cbb0ff48 125px, transparent 126px,
-      transparent 160px, #cbb0ff2c 161px, transparent 162px),
-    radial-gradient(circle, #dac7ff65 1px, transparent 1.5px) 0 0 / 17px 17px;
-  mask-image: linear-gradient(125deg, transparent 8%, #000 83%);
-  pointer-events: none;
-  content: "";
-}
-.back {
-  justify-content: center;
-  transform: rotateY(180deg);
-  background: linear-gradient(132deg, #203a3f, #192c36 77%);
-  border-color: #447179;
-  box-shadow: inset 0 1px 0 #89ffe02a;
-}
-.face-label {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 9px;
-  border: 1px solid #c1a4ff66;
-  border-radius: 8px;
-  background: #c1a4ff18;
-  color: #f1e7ff;
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .075em;
-  text-transform: uppercase;
-}
-.face-label::before { content: "✦"; font-size: .8em; color: var(--lavender); }
-.back .face-label { margin-bottom: 14px; background: #7df4c819; color: #dcfff0; border-color: #7df4c867; }
-.back .face-label::before { color: var(--mint); }
-.question {
-  position: relative;
-  z-index: 1;
-  max-width: 29ch;
-  margin-block: 19px;
-  color: #fff9ff;
-  font-size: clamp(1.55rem, 3.15vw, 2.8rem);
-  line-height: 1.11;
-  letter-spacing: -.045em;
-  font-weight: 810;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.question.long { max-width: 37ch; font-size: clamp(1.19rem, 2.6vw, 2.15rem); line-height: 1.2; }
-.face-tools { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.hint {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 37px;
-  padding: 0 11px;
-  background: #20153290;
-  border: 1px solid #9d82c794;
-  border-radius: 9px;
-  color: #f2e7ff;
-  font-size: .82rem;
-}
-.hint[aria-expanded="true"] { border-color: var(--lavender); background: #472e6b; }
-.hint-copy { color: #f0defb; font-size: .83rem; font-weight: 680; }
-.answer { display: grid; width: min(100%, 68ch); gap: .55em; color: #e2f4ec; font-size: clamp(.96rem, 1.55vw, 1.09rem); line-height: 1.56; overflow-wrap: anywhere; }
-.answer strong { color: #d0ffb0; background: #8be49822; border-radius: 3px; font-weight: 800; }
-.answer ul { padding-inline-start: 1.3em; }
-.answer li + li { margin-top: .3em; }
-.answer li::marker { color: var(--mint); }
-.answer dl { display: grid; gap: .35em; margin: 0; }
-.answer dl div { display: grid; grid-template-columns: minmax(7.3em, auto) 1fr; column-gap: 1em; padding: .32em 0; }
-.answer dl div + div { border-top: 1px solid #65898568; }
-.answer dt { font-weight: 780; }
-.answer dd { margin: 0; }
-
-.actions { display: grid; grid-template-columns: 51px minmax(0, 1fr) 51px; gap: 9px; margin-top: 23px; }
-.control, .grade {
-  min-height: 47px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
-}
-.control.arrow { font-size: 1.29rem; }
-.flip {
-  border-color: #bea7ff;
-  background: var(--violet);
-  color: #201431;
-  box-shadow: 0 3px 0 #6445a2, 0 5px 20px #9469ff26;
-  font-weight: 850;
-}
-.grading { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
-.grade { font-size: .93rem; }
-.grade.again { color: var(--orange); border-color: #916540; background: #392822; }
-.grade.known { color: #202b0f; border-color: #d6ffab; background: var(--lime); box-shadow: 0 3px 0 #648d38; font-weight: 850; }
-.rule { margin-top: 13px; color: var(--muted); font-size: .78rem; line-height: 1.5; text-align: center; }
-kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); font: inherit; }
-.gesture-rule { display: none; }
-
-.empty {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  align-content: center;
-  gap: 11px;
-  min-height: 290px;
-  padding: 30px;
-  border: 1px solid #68548f;
-  border-radius: var(--radius);
-  background: linear-gradient(136deg, #322553, #201b37 75%);
-}
-.empty h2 { font-size: clamp(1.7rem, 4vw, 2.55rem); letter-spacing: -.04em; line-height: 1.05; }
-.empty p { max-width: 44ch; line-height: 1.45; color: var(--muted); }
-.summary { border-color: #779b53; background: radial-gradient(ellipse at top right, #476438, transparent 64%), #23293a; }
-.summary-medal {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 12px;
-  background: var(--lime);
-  color: #242c18;
-  font-size: 1.38rem;
-  box-shadow: 0 0 19px #beff6d47;
-}
-.summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.empty .control { padding-inline: 15px; }
-
-.sidebar { display: grid; gap: 12px; }
-.panel { background: #19192de8; border: 1px solid var(--line); border-radius: 16px; }
-.progress { padding: 13px 14px; }
-.progress h2, .topics h2 { font-size: .94rem; font-weight: 800; }
-.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
-.metric { min-width: 0; padding: 7px 9px; border: 1px solid #3d3b57; border-radius: 11px; background: #22213b; }
-.metric strong { display: block; font-size: 1.31rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.metric span { display: block; margin-top: 3px; color: var(--muted); font-size: .73rem; }
-.metric.mastered strong { color: var(--mint); }
-.metric.streak strong { color: var(--lime); }
-.metric.streak.pop { animation: stat-pop .37s var(--ease); }
-@keyframes stat-pop {
-  40% { transform: scale(1.07); border-color: var(--lime); box-shadow: 0 0 16px #c8fb7655; }
-}
-.progress progress { width: 100%; height: 5px; display: block; margin-top: 10px; border: 0; border-radius: 6px; overflow: hidden; background: #3b3654; color: var(--mint); }
-.progress progress::-webkit-progress-bar { background: #3b3654; }
-.progress progress::-webkit-progress-value { background: var(--mint); border-radius: 6px; transition: width .29s var(--ease); }
-.progress progress::-moz-progress-bar { background: var(--mint); border-radius: 6px; }
-.best { margin-top: 7px; color: var(--muted); font-size: .75rem; }
-.topics { padding: 12px 7px 7px; }
-.topics h2 { padding: 0 8px 6px; }
-.block-list { list-style: none; padding: 0; }
-.block-option {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 7px;
-  width: 100%;
-  min-height: 33px;
-  padding: 5px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  text-align: left;
-  font-size: .76rem;
-  line-height: 1.22;
-}
-.block-option[aria-pressed="true"] { background: #332755; color: #e8dbff; border-color: #51406f; }
-.index, .block-total { color: var(--lavender); font-size: .72rem; font-variant-numeric: tabular-nums; }
-.block-total.done { color: var(--lime); }
-
-.toast {
-  position: fixed;
-  z-index: 3;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  left: 50%;
-  width: max-content;
-  max-width: calc(100% - 24px);
-  transform: translateX(-50%);
-  padding: 9px 14px;
-  border: 1px solid #8bae5b;
-  border-radius: 11px;
-  background: #263524;
-  color: #ddffae;
-  box-shadow: 0 5px 24px #0a0c19a8;
-  font-size: .87rem;
-  font-weight: 780;
-  pointer-events: none;
-}
-.toast[data-tone="review"] { background: #3b2a25; color: #ffd4ae; border-color: #b7845e; }
-.toast:not(:empty) { animation: toast-in .25s var(--ease); }
-.toast:empty { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 7px); } }
-.burst { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
-.burst i {
-  position: absolute;
-  left: 50%;
-  top: 49%;
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--color);
-  animation: spark .58s var(--ease) both;
-}
-@keyframes spark {
-  from { opacity: .95; transform: translate(0, 0) rotate(0); }
-  to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-}
-
-@media (hover: hover) {
-  .mode:not([aria-pressed="true"]):hover, .block-option:not([aria-pressed="true"]):hover { color: var(--ink); background: #292340; }
-  .utility:not(:disabled):hover, .control.arrow:not(:disabled):hover, .hint:hover { border-color: #9f82da; }
-  .flip:hover { background: #bc9fff; }
-  .grade.again:hover { background: #4c3226; }
-  .grade.known:hover { background: #dcff9e; }
-}
-@media (max-width: 880px) {
-  .wrap { width: min(730px, calc(100% - 40px)); }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .study { display: contents; }
-  .toolbar, .block-select, .round-track, .position, .deck, .actions, .grading, .empty, .rule, .sidebar { grid-column: 1; }
-  .layout { row-gap: 0; }
-  .sidebar { grid-row: 1; margin-bottom: 13px; }
-  .sidebar .topics, .progress h2, .progress .best { display: none; }
-  .progress { padding: 7px 9px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 8px; }
-  .metrics { display: contents; }
-  .metric { display: flex; align-items: baseline; gap: 5px; padding: 5px 6px; border: 0; background: transparent; white-space: nowrap; }
-  .metric strong { font-size: 1rem; }
-  .metric span { margin: 0; font-size: .68rem; }
-  .progress progress { margin: 0; width: 100%; }
-  .page { padding-top: 27px; }
-  .intro { margin-bottom: 16px; }
-  .block-select { display: flex; margin-bottom: 10px; }
-  .block-select select {
-    width: 100%;
-    min-height: 42px;
-    padding: 6px 10px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--panel);
-    font-size: .85rem;
-    font-weight: 750;
-    color: var(--lavender);
-  }
-}
-@media (max-width: 480px) {
-  .wrap { width: calc(100% - 26px); }
-  .site-head .wrap { gap: 8px; min-height: 53px; }
-  .header-actions { gap: 7px; }
-  .site-tag { display: none; }
-  .brand-mark { width: 29px; }
-  .brand-name { font-size: .91rem; }
-  .sound { min-height: 36px; padding-inline: 9px; }
-  .page { padding-top: 19px; }
-  .intro h1 { max-width: 17ch; }
-  .toolbar { margin-bottom: 8px; gap: 4px; }
-  .modes { gap: 1px; padding: 3px; }
-  .mode { padding-inline: 7px; font-size: .78rem; }
-  .utility { padding-inline: 7px; font-size: .77rem; }
-  .shuffle { min-height: 43px; }
-  .block-label { font-size: .73rem; }
-  .card-count { font-size: .74rem; }
-  .face { min-height: 235px; padding: 18px; }
-  .face[aria-hidden="true"] { position: absolute; inset: 0; min-height: 0; }
-  .question { margin-block: 14px; }
-  .answer { font-size: .94rem; }
-  .answer dl div { grid-template-columns: 1fr; }
-  .actions { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; }
-  .empty { padding: 23px; min-height: 255px; }
-}
-@media (pointer: coarse) {
-  .keyboard-rule { display: none; }
-  .gesture-rule { display: inline; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card, .deck, button, .progress progress::-webkit-progress-value { transition: none; }
-  .toast:not(:empty), .metric.streak.pop { animation: none; }
-  .burst { display: none; }
-}
-
-body {
-  background:
-    radial-gradient(ellipse at 22% 16%, #302045 0%, transparent 46%),
-    radial-gradient(ellipse at 86% 0%, #102f3d 0%, transparent 43%),
-    #0d0e19;
-}
-.site-head { background: #0b0d18a3; }
-.intro h1 { font-weight: 760; letter-spacing: -.053em; }
-.intro h1 span { color: #d7b4ff; }
-.brand-mark { background: linear-gradient(145deg, #f2caff, #a078ff 52%, #64cadb); box-shadow: inset 0 1px 1px #fcedff, 0 3px 0 #4b386b; }
-.brand-mark::after { background: #bf94ff; }
-.focus-toggle { min-height: 40px; }
-.focus-toggle > span:first-child { font-size: 1.2rem; }
-.focus-toggle[aria-pressed="true"] { background: #323e27; color: var(--lime); border-color: #72864a; }
-.site-head .utility { border-radius: 22px; }
-.layout { column-gap: 26px; }
-.modes { background: #11101b; }
-.mode[aria-pressed="true"] { background: #493263; color: #f9eaff; border-color: #8b68af; }
-.steps { gap: 7px; }
-.step { height: 7px; border-radius: 3px; transform: skewX(-13deg); }
-.step[data-active="true"] { background: #ac83f0; outline-color: #a580dd; }
-.position { margin-bottom: 15px; }
-.block-label { color: #d2c5d9; }
-.deck { --topic-hue: 278; }
-.front {
-  border: 2px solid transparent;
-  background:
-    radial-gradient(ellipse at 85% 43%, hsl(var(--topic-hue) 72% 55% / .32), transparent 39%),
-    linear-gradient(120deg, hsl(var(--topic-hue) 48% 23%), #211934 70%) padding-box,
-    linear-gradient(112deg, #f1c4ff, #8d65bd 22%, #f0cebc 57%, #735b90 75%, #96e7e6) border-box;
-  box-shadow: inset 0 0 0 4px #1b122d, inset 0 0 0 5px #c19cca6b;
-}
-.front::after {
-  right: 3%; bottom: 4%; width: 39%; height: 92%;
-  background:
-    repeating-radial-gradient(circle at 62% 51%, transparent 0 36px, #e7bdff2e 37px, transparent 38px 47px),
-    radial-gradient(circle, #ded1ff73 1px, transparent 1.3px) 0 0 / 13px 13px;
-  mask-image: linear-gradient(90deg, transparent, #000 45%, #000 85%, transparent);
-}
-.front, .back { min-height: 350px; }
-.back {
-  border: 2px solid transparent;
-  background: linear-gradient(126deg, #183e42, #182b32 75%) padding-box,
-    linear-gradient(115deg, #b4f8db, #579b98 39%, #e6e6bd 68%, #6297bf) border-box;
-  box-shadow: inset 0 0 0 4px #12282d, inset 0 0 0 5px #9ac6b854;
-}
-.token-art {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  width: clamp(135px, 31%, 251px);
-  height: auto;
-  right: 1.6%;
-  top: 50%;
-  transform: translateY(-50%) rotate(-5deg);
-  filter: drop-shadow(5px 14px 9px #0b062b90);
-}
-.question { width: 73%; max-width: 25ch; font-size: clamp(1.65rem, 2.85vw, 2.58rem); font-weight: 750; line-height: 1.13; }
-.question.long { max-width: 35ch; font-size: clamp(1.23rem, 2.27vw, 1.96rem); }
-.face-label { border-radius: 5px; letter-spacing: .12em; font-family: "IBM Plex Mono", Consolas, monospace; }
-.face-tools { max-width: 75%; }
-.hint { border-radius: 20px; background: #201828; padding-inline: 13px; }
-.answer-tools { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 14px; }
-.answer-tools .face-label { margin-bottom: 0; }
-.mask-toggle, .masked-term { color: #cafce5; border: 1px solid #73c0ab; border-radius: 9px; background: #163637; }
-.mask-toggle { padding: 7px 12px; min-height: 36px; font-size: .82rem; font-weight: 700; }
-.masked-term { min-width: 4em; padding: .08em .5em; font-size: .9em; letter-spacing: .2em; line-height: 1.47; vertical-align: baseline; }
-.masked-term:hover, .mask-toggle:hover { background: #315751; }
-.round-rewards { display: flex; gap: 9px; margin-bottom: 5px; }
-.round-reward {
-  display: grid;
-  place-items: center;
-  width: clamp(31px, 8vw, 45px);
-  aspect-ratio: 1;
-  background: linear-gradient(135deg,#fff6b5, #f2ba69);
-  border: 2px solid #ffedae;
-  border-radius: 50%;
-  color: #573716;
-  box-shadow: 0 3px #986629, inset 0 0 0 3px #bc843a;
-  font-size: clamp(1.05rem,4vw,1.5rem);
-  line-height: 1;
-}
-.round-reward.review { color: #ffd1a8; border-color: #e8a984; background: #422b2b; box-shadow: 0 3px #724339; }
-body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) var(--delay) both; }
-@keyframes round-coin {
-  0% { transform: perspective(350px) rotateY(-90deg) translateY(10px) scale(.6); opacity: 0; }
-  75% { transform: perspective(350px) rotateY(12deg) translateY(-4px) scale(1.07); opacity: 1; }
-  100% { transform: none; opacity: 1; }
-}
-.challenge-launch { color: #ffdb9e; border-color: #d8a663; background: #482d2f; }
-.challenge-launch > span { color: #ffe3a4; font-size: 1.05rem; }
-.actions { margin-top: 25px; }
-.control.flip {
-  background: linear-gradient(180deg, #cfabff, #b58afa);
-  color: #20112e;
-  text-shadow: 0 1px 0 #e9d1ff80;
-  box-shadow: inset 0 1px 0 #f4ddff, 0 4px 0 #60418b, 0 7px 18px #0a071d80;
-}
-.control.flip:hover { background: linear-gradient(180deg, #debdff, #c19af9); }
-.control.arrow { background: linear-gradient(180deg, #302c43, #201d30); box-shadow: 0 3px 0 #0a0a13; }
-.panel { background: linear-gradient(147deg, #25243c, #171724 83%); border-color: #4a435c; }
-.metric { background: #12131f; box-shadow: inset 0 2px 3px #0006; }
-.challenge-total { margin-top: 3px; color: #f1d69e; font-size: .76rem; }
-.collection { margin-top: 9px; border-top: 1px solid #51455e; padding-top: 7px; }
-.collection summary { cursor: pointer; font-size: .81rem; font-weight: 730; color: #e1ccff; }
-.collection summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-.collection summary span { margin-left: 4px; color: #f1d69e; font-variant-numeric: tabular-nums; }
-.collection p { margin: 7px 0; font-size: .78rem; line-height: 1.4; color: var(--muted); }
-.collection-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; }
-.collection-grid button { padding: 0 0 3px; color: #c8bdcd; border: 1px solid #454052; border-radius: 7px; background: #181620; }
-.collection-grid canvas { display: block; width: 100%; height: auto; filter: grayscale(1) brightness(.72); }
-.collection-grid button[data-earned="true"] { border-color: #a287b5; color: #ffe2ac; }
-.collection-grid button[data-earned="true"] canvas { filter: none; }
-.collection-grid span { font: 700 .69rem Consolas, monospace; }
-.summary { border: 2px solid #abd58b; box-shadow: inset 0 0 0 4px #1c2b25, 0 10px 30px #0005; }
-.summary-medal { transform: rotate(-8deg); background: linear-gradient(125deg, #efffc6, #c6fc75 55%, #6bc996); }
-.quiz {
-  width: min(510px, calc(100vw - 28px));
-  max-height: calc(100dvh - 30px);
-  padding: clamp(19px, 4vw, 29px);
-  border: 1px solid #bb91f0;
-  border-radius: 21px;
-  background:
-    radial-gradient(ellipse at 100% 0, #573b64, transparent 65%),
-    #201d32;
-  box-shadow: 0 25px 100px #060412eb, inset 0 0 0 4px #c8a7f416;
-  color: var(--ink);
-}
-.quiz[open] { animation: quiz-deal .25s cubic-bezier(.16,.72,.28,1); }
-.quiz::backdrop { background: #0a0917c9; backdrop-filter: blur(5px); }
-@keyframes quiz-deal {
-  from { opacity: .2; transform: perspective(700px) translateY(20px) rotateX(-12deg) scale(.95); }
-  to { opacity: 1; transform: none; }
-}
-.quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.quiz-head h2 { color: #f7d694; font-size: .95rem; letter-spacing: .01em; }
-.quiz-head h2 span { padding-right: 4px; }
-#quiz-close { width: 39px; height: 39px; padding: 0; border-radius: 50%; font-size: 1.45rem; }
-.quiz-prompt { margin: 13px 0 17px; font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.22; letter-spacing: -.025em; font-weight: 720; }
-.quiz-options { display: grid; gap: 8px; }
-.quiz-options button {
-  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 7px 10px;
-  border: 1px solid #6e5b84; border-radius: 11px; color: #f6f1ff; background: #322942;
-  text-align: start; font-size: .98rem; line-height: 1.28; font-weight: 620;
-}
-.quiz-options button::before {
-  content: attr(data-letter); flex: none; display: grid; place-items: center; width: 27px; height: 27px;
-  border: 1px solid #927ea4; border-radius: 7px; color: #e9cbff; font: 750 .78rem Consolas, monospace;
-}
-.quiz-options button:hover:not([aria-disabled="true"]) { border-color: #d5b8ff; background: #433054; }
-.quiz-options [data-result="correct"] { background: #2b4935; border-color: #bdf393; }
-.quiz-options [data-result="correct"]::before { content: "✓"; color: #d7ffa8; border-color: #b7db96; }
-.quiz-options [data-result="incorrect"] { border-color: #c78866; background: #473139; }
-.quiz-options [data-result="incorrect"]::before { content: "×"; color: #ffd7a7; border-color: #c78866; }
-.quiz-feedback:not(:empty) { margin-top: 13px; color: #ffd6ae; line-height: 1.44; }
-.quiz-feedback[data-result="correct"] { color: #d7ffb5; }
-#quiz-reveal { margin-top: 16px; width: 100%; }
-.focus-mode .intro, .focus-mode .sidebar, .focus-mode .toolbar, .focus-mode .block-select { display: none; }
-.focus-mode .layout { max-width: 850px; margin-inline: auto; grid-template-columns: minmax(0,1fr); }
-.focus-mode .page { padding-top: clamp(24px, 8vh, 90px); }
-@media (max-width: 880px) {
-  .challenge-total { display: none; }
-  .progress progress { display: none; }
-  .collection { margin: 0; border: 0; padding: 0; }
-  .collection summary { font-size: .72rem; }
-  .collection[open] { grid-column: 1/-1; padding: 6px; }
-  .collection-grid { grid-template-columns: repeat(auto-fit,minmax(43px,1fr)); }
-  .metric { background: transparent; box-shadow: none; }
-  .position { margin-bottom: 11px; }
-  .focus-mode .page { padding-top: 23px; }
-}
-@media (max-width: 575px) {
-  .token-art { top: 12px; right: 11px; width: 66px; transform: rotate(-7deg); }
-  .front::after { opacity: .65; width: 41%; }
-  .question, .question.long { width: 100%; }
-  .front .face-label { margin-bottom: 9px; }
-  .question { font-size: clamp(1.45rem, 6vw, 1.9rem); }
-  .face-tools { max-width: 100%; }
-  .front, .back { min-height: 259px; }
-  .header-actions { gap: 4px; }
-}
-@media (max-width: 400px) {
-  .brand-name { max-width: 6.5em; line-height: 1.05; }
-  .focus-toggle { min-height: 36px; }
-  .site-head .utility { padding-inline: 6px; }
-}
-@media (prefers-reduced-motion: reduce) { .quiz[open] { animation: none; } }
-@media (min-width: 881px) and (max-height: 850px) {
-  .site-head .wrap { min-height: 54px; }
-  .page { padding-block: 17px; }
-  .intro { margin-bottom: 16px; }
-  .intro h1 { font-size: clamp(2.2rem, 4.2vw, 3.1rem); }
-  .front, .back { min-height: 300px; padding-block: 25px; }
-  .position { margin-bottom: 10px; }
-  .rule { margin-top: 10px; }
-  .focus-mode .page { padding-top: 4vh; }
-}
-@media (max-width: 480px) {
-  .answer-tools .face-label, .mask-toggle { font-size: .71rem; padding-inline: 7px; }
-  .mask-toggle { min-height: 35px; }
-}
-.confetti-button {
-  min-height: 36px;
-  margin: 0 6px 0 0;
-  vertical-align: middle;
-  background: linear-gradient(115deg, #351940, #152c42);
-  color: #ffbbf0;
-  border-color: #9652a7;
-}
-.confetti-button kbd { color: #78fbff; border-color: #407a93; background: #0f2130; }
-.neon-shower {
-  position: fixed;
-  inset: 0;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  border: 0;
-  padding: 0;
-  pointer-events: none;
-  background: transparent;
-  z-index: 100;
-}
-.neon-shower::backdrop { background: transparent; pointer-events: none; }
-@media (pointer: coarse) {
-  .confetti-button kbd { display: none; }
-  .gesture-rule { display: block; margin-top: 7px; }
-}
-
-@property --pointer-pitch {
+  <meta name="theme-color" content="#0b1118">
+  <title>TCS · Tecnologías de Construcción de Software</title>
+  <style>@property --pointer-pitch {
   syntax: "<angle>";
   inherits: true;
   initial-value: 0deg;
@@ -787,7 +59,7 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
   inset: 0;
   border-radius: inherit;
   background:
-    radial-gradient(ellipse at var(--foil-x) var(--foil-y), #e7c9ff24, transparent 46%),
+    radial-gradient(ellipse at var(--foil-x) var(--foil-y), #c5ffff11, transparent 46%),
     linear-gradient(115deg, #ffffff12, transparent 28%, transparent 76%, #c6fcff10);
   pointer-events: none;
   content: "";
@@ -796,10 +68,10 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
 .deck .back > * { position: relative; }
 .deck::after, .deck[data-face="answer"]::after {
   background:
-    radial-gradient(circle at center, #b7acff75 0 3px, transparent 4px 22px, #b7acff45 23px 24px, transparent 25px 30px, #b7acff22 31px 32px, transparent 33px),
-    repeating-linear-gradient(45deg, transparent 0 20px, #a08ae21a 21px 22px, transparent 23px 42px),
-    repeating-linear-gradient(-45deg, transparent 0 20px, #a08ae21a 21px 22px, transparent 23px 42px),
-    #201b33;
+    radial-gradient(circle at center, #8be4d975 0 3px, transparent 4px 22px, #8be4d945 23px 24px, transparent 25px 30px, #8be4d922 31px 32px, transparent 33px),
+    repeating-linear-gradient(45deg, transparent 0 20px, #7bc7bc1a 21px 22px, transparent 23px 42px),
+    repeating-linear-gradient(-45deg, transparent 0 20px, #7bc7bc1a 21px 22px, transparent 23px 42px),
+    #112630;
 }
 .deck-shadow {
   position: absolute;
@@ -823,7 +95,7 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
   color: var(--muted);
 }
 .motion-switch::before { content: "○"; }
-.motion-switch[aria-pressed="true"] { color: var(--lavender); border-color: #7d68a9; }
+.motion-switch[aria-pressed="true"] { color: var(--aqua); border-color: #377063; }
 .motion-switch[aria-pressed="true"]::before { content: "●"; }
 .motion-quiet .burst { display: none; }
 .motion-quiet .deck, .motion-quiet .card, .motion-quiet .quiz[open], .motion-quiet .metric.streak {
@@ -835,13 +107,419 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
   .deck, .deck .card { transition: none; }
   .deck .face::before { background-position: center; }
 }
+
+:root {
+  color-scheme: dark;
+  --black: #090e13;
+  --surface: #121b24;
+  --surface2: #1c2934;
+  --line: #2d3d49;
+  --ink: #f2f6f8;
+  --muted: #a1b5c3;
+  --aqua: #65f1d3;
+  --accent: #ff9953;
+  --ease: cubic-bezier(.18,.75,.26,1);
+  --radius: 21px;
+  --mono: "Cascadia Mono", "IBM Plex Mono", Consolas, monospace;
+  --display: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  font: 16px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-width: 285px;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 30% 24%, #16454c44, transparent 52%),
+    radial-gradient(circle, #2c394353 .8px, transparent 1px) center top / 17px 17px,
+    var(--black);
+  color: var(--ink);
+}
+button, select { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; border: 0; font-weight: 650; line-height: 1.3; }
+button:disabled { opacity: .4; cursor: default; }
+button:not(:disabled) { transition: border-color .17s, color .17s, transform .15s var(--ease), box-shadow .15s, background-color .15s; }
+button:not(:disabled):active { transform: translateY(2px) scale(.985); }
+:focus-visible { outline: 3px solid #fff0bc; outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: 0; }
+a { color: var(--aqua); }
+h1,h2,h3,p,ul,pre { margin: 0; }
+.wrap { width: min(1196px, calc(100% - 80px)); margin-inline: auto; }
+.visually-hidden,.toast:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+.site-head { background: #0c1219ed; border-bottom: 1px solid #27343e; }
+.site-head .wrap,.header-actions,.toolbar,.position,.round-track,.face-top,.answer-tools,.face-tools,.summary-actions,.quiz-head,.rule { display: flex; align-items: center; gap: 12px; }
+.site-head .wrap { min-height: 78px; }
+.brand-mark {
+  display: grid; place-items: center; flex: none;
+  width: 46px; height: 40px;
+  border-radius: 10px;
+  background: var(--accent); color: #231506;
+  box-shadow: inset 0 2px #ffc08b, 0 3px #91421c;
+  font: 900 1.18rem var(--mono); letter-spacing: -.1em; padding-right: 2px;
+}
+.brand-name { font: 650 clamp(1rem, 1.7vw, 1.42rem)/1.1 var(--display); letter-spacing: -.028em; }
+.header-actions { margin-left: auto; flex: none; gap: 9px; }
+.site-tag { margin-right: 9px; color: var(--muted); font: .8rem var(--mono); }
+.utility,.hint,.mask-toggle,.control,.grade,.mode {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 9px;
+  font-size: .87rem; padding: 0 15px; min-height: 42px;
+}
+.utility[aria-pressed="true"],.hint[aria-expanded="true"] { color: var(--aqua); background: #142e2d; border-color: #286157; }
+.symbol,.focus-toggle > :first-child { font-size: 1.23em; line-height: 1; }
+.page { padding-block: clamp(24px, 5vh, 58px) 32px; }
+.layout { display: grid; grid-template-columns: minmax(0,1fr) 316px; align-items: start; gap: 34px; }
+.study { min-width: 0; }
+.toolbar { justify-content: space-between; margin-bottom: 25px; }
+.modes { display: flex; border: 1px solid var(--line); padding: 4px; gap: 3px; background: #0e161e; border-radius: 12px; }
+.mode { min-height: 37px; white-space: nowrap; color: var(--muted); background: transparent; border-color: transparent; }
+.mode[aria-pressed="true"] { background: #20433f; color: #a2ffe6; border-color: #3c7668; box-shadow: inset 0 1px #a3ffe011; }
+.shuffle { min-height: 45px; }
+.block-select { display: none; }
+.round-track { margin-bottom: 20px; font: .81rem var(--mono); color: var(--muted); }
+.round-track > :first-child { color: var(--aqua); }
+.steps { flex: 1; display: flex; gap: 7px; }
+.step { flex: 1; height: 6px; border-radius: 2px; background: #283d46; }
+.step[data-active="true"] { outline: 1px solid #6beedd99; outline-offset: 2px; background: #3d8179; }
+.step[data-state="known"] { background: var(--aqua); box-shadow: 0 0 10px #42e4c449; }
+.step[data-state="review"] { background: var(--accent); }
+.position { margin-bottom: 14px; justify-content: space-between; }
+.block-label { font: 650 clamp(1.4rem, 2.5vw, 2rem)/1.15 var(--display); letter-spacing: -.03em; }
+.card-count { color: var(--muted); font: .9rem var(--mono); white-space: nowrap; }
+.deck {
+  position: relative; isolation: isolate; cursor: pointer; touch-action: pan-y;
+  transform: translateX(var(--drag, 0px)) rotate(var(--tilt, 0deg)); scroll-margin-top: 22px;
+}
+.deck::after,.deck::before {
+  position: absolute; z-index: -1; content: ""; inset: 16px 11px -8px;
+  border: 1px solid #3d5e65; border-radius: var(--radius);
+}
+.deck::before { inset: 30px 22px -15px; background: #13232b; border-color: #2e414a; }
+.card { display: grid; }
+.face {
+  position: relative; grid-area: 1/1; display: flex; flex-direction: column;
+  min-width: 0; min-height: clamp(356px, 42vh, 465px);
+  padding: clamp(25px, 2.85vw, 43px);
+  align-items: flex-start; justify-content: space-between;
+  overflow: hidden; border-radius: var(--radius);
+  border: 1px solid hsl(var(--topic-hue) 40% 56% / .74);
+  box-shadow: inset 0 1px 2px #b1ffff27, inset 0 0 0 5px #091a223d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face[aria-hidden="true"] { pointer-events: none; user-select: none; }
+.front {
+  background:
+    radial-gradient(ellipse at 83% 53%, hsl(var(--topic-hue) 75% 43% / .19),transparent 44%),
+    linear-gradient(110deg,#16232d 28%, #11202a 74%);
+}
+.front::after {
+  position: absolute; inset: 0; content: ""; pointer-events: none;
+  background:
+    linear-gradient(30deg, transparent 49%, #79faff15 50%, transparent 51%) center / 52px 30px,
+    linear-gradient(-30deg, transparent 49%, #79faff15 50%, transparent 51%) center / 52px 30px;
+  mask-image: linear-gradient(90deg, transparent 43%, #000 86%);
+}
+.token-art {
+  pointer-events: none; position: absolute; top: 50%; right: .6%;
+  z-index: 1; width: 37%; height: auto; transform: translateY(-50%);
+  filter: drop-shadow(0 16px 14px #07151ce6);
+}
+.face-top,.answer-tools,.question,.face-tools { z-index: 1; position: relative; }
+.face-top,.answer-tools { justify-content: space-between; width: 100%; }
+.face-label { color: var(--aqua); font: 700 .8rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.front .face-label::before { content: ">_"; font-weight: 800; letter-spacing: -.15em; margin-right: 10px; }
+.reference,.answer-origin { color: #b0c1cc; font: .78rem var(--mono); }
+.question {
+  max-width: 62%; margin-block: 25px;
+  text-wrap: balance; overflow-wrap: anywhere;
+  font: 650 clamp(1.75rem, 2.95vw, 2.7rem)/1.15 var(--display);
+  color: #f9fcff; letter-spacing: -.035em;
+}
+.question.medium { font-size: clamp(1.55rem,2.52vw,2.22rem); }
+.question.long { font-size: clamp(1.32rem,2.06vw,1.95rem); }
+.face-tools { flex-wrap: wrap; gap: 9px; width: 70%; }
+.hint { background: #0c1820c2; border: 1px solid #425562; color: #e0ebf2; min-height: 40px; }
+.hint .symbol { color: #ffd793; }
+.challenge-launch { background: #173e3d; border-color: #437f75; color: #affbe4; }
+.hint-copy { flex-basis: 100%; color: #ffe3bf; font-size: .93rem; line-height: 1.45; }
+.back {
+  border-color: #b77846;
+  background: radial-gradient(ellipse at 105% 120%, #7c401b55, transparent 60%), #1d2127;
+  gap: 18px;
+}
+.back .face-label {
+  color: #ffba80; font: 650 clamp(1.12rem,1.95vw,1.54rem)/1.2 var(--display);
+  text-transform: none; letter-spacing: -.02em; overflow-wrap: anywhere;
+}
+.mask-toggle { min-height: 38px; flex: none; color: #fff0da; background: #352b25; border-color: #805437; }
+.answer { display: grid; width: 100%; gap: .78em; font-size: clamp(1.03rem,1.58vw,1.25rem); line-height: 1.52; color: #e5ecf2; overflow-wrap: anywhere; }
+.answer p { max-width: 64ch; }
+.answer strong { color: #92ffdf; background: #3de4b215; border-radius: 4px; font-weight: 730; }
+.answer pre { background: #0e161e; color: #95fadb; padding: 12px 15px; border: 1px solid #374448; border-radius: 9px; white-space: pre-wrap; font: .8em/1.5 var(--mono); overflow-wrap: anywhere; }
+.answer-origin { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; width: 100%; }
+.masked-term { min-width: 4em; border: 1px solid #337364; background: #183b32; border-radius: 7px; color: #b6ffe9; padding: 3px 9px; letter-spacing: .17em; }
+.actions { display: grid; grid-template-columns: 58px minmax(0,1fr) 58px; gap: 12px; margin-top: 31px; }
+.control,.grade {
+  min-height: 54px; padding: 0 12px; font-size: 1rem; border-radius: 12px;
+  border: 1px solid #364652; background: linear-gradient(#26333f, #1c2832);
+  box-shadow: inset 0 1px #d7f8ff14,0 4px #070d12;
+}
+.control.arrow { font-size: 1.5rem; }
+.control.flip {
+  color: #281405; background: linear-gradient(180deg,#ffb46e,#ff9146);
+  font-weight: 750; border-color: #ffc68d;
+  box-shadow: inset 0 1px #ffe4b9,0 4px #99461e,0 7px 17px #ff92491c;
+}
+.grading { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.grade { min-height: 47px; }
+.again { background: #3b2925; color: #ffc5a4; border-color: #744939; }
+.known { background: #64e8c7; color: #062620; border-color: #92ffda; box-shadow: 0 3px #267c66; }
+.rule { margin-top: 20px; flex-wrap: wrap; justify-content: center; gap: 9px; color: var(--muted); font-size: .79rem; }
+.rule .utility { font-size: .79rem; padding: 0 10px; margin: 0; }
+kbd { padding: 1px 5px; font: .95em var(--mono); border: 1px solid #3e4c56; background: #15202a; border-radius: 4px; color: #d7e1e8; }
+.gesture-rule { display: none; }
+.confetti-button { color: #ffc0ec; border-color: #714663; min-height: 36px; }
+.neon-shower { position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; pointer-events: none; background: transparent; z-index: 100; }
+.neon-shower::backdrop { background: transparent; pointer-events: none; }
+.sidebar { display: grid; gap: 15px; }
+.exam,.panel {
+  display: grid; gap: 9px; padding: 18px; border-radius: 15px;
+  border: 1px solid var(--line); background: linear-gradient(137deg,#17212b,#101820);
+}
+.exam {
+  grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center;
+  text-align: left; color: #ffb777; border-color: #9b613c;
+  background: repeating-linear-gradient(-45deg,transparent 0 8px,#fda66907 8px 10px),linear-gradient(113deg,#392920,#261f1d);
+}
+.exam strong,.panel h2 { font: 650 1.1rem/1.15 var(--display); }
+.exam strong { font-size: 1.23rem; }
+.exam small { display: block; font-size: .81rem; font-weight: 500; margin-top: 3px; color: #f1d2bc; }
+.exam-icon {
+  display: block; position: relative; width: 46px; height: 35px;
+  border: 2px solid #ffb071; border-radius: 13px 13px 9px 9px;
+  background: #4b3024; box-shadow: inset 0 -4px #9d542a,0 3px #140f0c;
+}
+.exam-icon::before,.exam-icon::after { position: absolute; content: ""; }
+.exam-icon::before { top: 8px;left: 5px; width: 13px; height: 13px; background: linear-gradient(#ffcc8e 0 0) center/4px 100% no-repeat,linear-gradient(#ffcc8e 0 0) center/100% 4px no-repeat; }
+.exam-icon::after { top: 9px;right: 5px; width: 5px; height: 5px; border-radius: 50%; background: #6ef8cc; box-shadow: -6px 5px #ffad70; }
+.exam-play { font-size: .88rem; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.metric { padding: 4px 0; }
+.metric + .metric { padding-left: 18px; border-left: 1px solid #354450; }
+.metric strong { display: block; font: 650 1.68rem/1.1 var(--display); color: var(--aqua); }
+.metric.streak strong { color: #ffab72; }
+.metric span,.best,.challenge-total,.collection p { color: var(--muted); font-size: .82rem; }
+.progress progress { display: block; height: 6px; border-radius: 7px; width: 100%; overflow: hidden; border: 0; background: #283640; color: var(--aqua); }
+.progress progress::-webkit-progress-bar { background: #283640; }
+.progress progress::-webkit-progress-value { background: var(--aqua); border-radius: 7px; transition: width .32s; }
+.progress progress::-moz-progress-bar { background: var(--aqua); border-radius: 7px; }
+.best,.challenge-total { font-size: .77rem; }
+.progress { grid-template-columns: 1fr 1fr; gap: 12px 4px; }
+.progress > :not(.best, .challenge-total) { grid-column: 1/-1; }
+.challenge-total { text-align: right; }
+.collection { padding-top: 10px; border-top: 1px solid var(--line); }
+.collection summary { cursor: pointer; color: #e6eef6; font-weight: 630; font-size: .85rem; }
+.collection summary span { margin-left: 4px; font: .83rem var(--mono); color: var(--aqua); }
+.collection p { margin-top: 8px; }
+.collection-grid { display: grid; margin-top: 8px; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+.collection-grid button { padding: 0 2px 4px; color:#becedb; background:#0c141d; border: 1px solid #31414c; border-radius: 6px; font: .8rem var(--mono); }
+.collection-grid canvas { display: block; width: 100%; height: auto; filter: grayscale(1) brightness(.75); }
+.collection-grid button[data-earned="true"] { border-color: var(--aqua); }
+.collection-grid button[data-earned="true"] canvas { filter:none; }
+.topics { padding: 17px 9px 10px; }
+.topics h2 { margin-inline: 9px; }
+.block-list { padding: 0; list-style: none; }
+.block-option {
+  display: grid; align-items: center; text-align: left; gap: 8px; grid-template-columns: 25px 1fr auto; width:100%;
+  border: 1px solid transparent; border-radius: 8px; background: transparent; min-height: 41px;
+  padding: 5px 9px; font-weight: 550; font-size: .86rem; color: #d5e0e9;
+}
+.block-option[aria-pressed="true"] { background: #183b39; border-color: #2f5c57; color: #b3ffe9; }
+.index,.block-total { color: #8fa9b9; font: .79rem var(--mono); }
+.block-option[aria-pressed="true"] .index,.block-total.done { color: var(--aqua); }
+.empty { min-height: 310px; display:grid; justify-items: start; align-content: center; gap: 15px; padding: 36px; border: 1px solid #368e7b; border-radius: var(--radius); background: linear-gradient(125deg,#163737,#15202a); position: relative; }
+.empty h2,#score { font: 650 clamp(1.8rem, 4vw, 2.7rem)/1 var(--display); letter-spacing:-.04em; }
+.empty p,#score-copy { color: var(--muted); }
+.summary-actions { flex-wrap:wrap; margin-top: 8px; }
+.summary-actions .control,.empty .control { font-size: .95rem; min-height: 46px; }
+.round-rewards { display:flex; gap:7px; }
+.round-reward { display: grid; place-items: center; width: clamp(31px, 8vw, 46px); aspect-ratio: 1; background: linear-gradient(135deg,#fff6b5,#f2ba69); border: 2px solid #ffedae; border-radius: 50%; color: #573716; box-shadow: 0 3px #986629, inset 0 0 0 3px #bc843a; font-size: 1.4rem; }
+.round-reward.review { color: #ffd1a8; border-color: #e8a984; background: #422b2b; box-shadow: 0 3px #724339; }
+body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) var(--delay) both; }
+@keyframes round-coin { from { transform: perspective(350px) rotateY(-90deg) translateY(10px) scale(.6); opacity: 0; } 75% { transform: perspective(350px) rotateY(12deg) translateY(-4px) scale(1.07); opacity: 1; } to { transform: none; opacity: 1; } }
+.toast:not(:empty) { position: fixed; pointer-events: none; bottom:max(15px,env(safe-area-inset-bottom)); z-index:3; background: #173a33; color: #a2f8e1; left:50%; transform: translateX(-50%); max-width: calc(100% - 20px); width:max-content; border-radius: 10px; border:1px solid #4b9487; padding:10px 15px; box-shadow: 0 4px 20px #080c13; font-weight:650; }
+.toast[data-tone="review"] { background: #39291e; color: #ffcdab; border-color: #915d38; }
+.burst { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.burst i { position:absolute; left:50%; top:50%; width:7px; height:7px; border-radius:2px; background:var(--color); animation:spark .57s var(--ease) both; }
+@keyframes spark { to { opacity:0; transform:translate(var(--x),var(--y)) rotate(var(--r)); } }
+.streak.pop { animation:stat-pop .35s var(--ease); }
+@keyframes stat-pop { 45% { transform:scale(1.09); text-shadow:0 0 14px #ff9b52a8; } }
+.quiz {
+  width:min(550px,calc(100vw - 28px)); max-height:calc(100dvh - 25px);
+  padding:clamp(20px,4vw,30px); border:1px solid #51857f; border-radius:19px;
+  color: var(--ink); background: linear-gradient(138deg,#1a3036,#111b24 65%);
+  box-shadow:0 28px 90px #05090de6;
+}
+.quiz::backdrop { background:#04090ec9; backdrop-filter:blur(6px); }
+.quiz[open] { animation: deal .24s var(--ease); }
+@keyframes deal { from { opacity:.2; transform:perspective(700px) translateY(20px) rotateX(-12deg) scale(.95); } to { opacity:1; transform:none; } }
+.quiz-head { justify-content:space-between; }
+.quiz-head h2 { font: 700 .97rem var(--mono); color:var(--aqua); }
+#quiz-close { width:38px; height:38px; min-height:38px; padding:0; border-radius:50%; font-size:1.5rem; }
+#exam-track { margin:14px 0 20px; }
+.quiz-prompt { margin:16px 0 21px; font:600 clamp(1.25rem,3vw,1.6rem)/1.26 var(--display); letter-spacing:-.02em; }
+.quiz-options { display:grid; gap:10px; }
+.quiz-options button { display:flex; gap:11px; align-items:center; color:var(--ink); background:#203039; border:1px solid #445b68; padding:10px 12px; min-height:52px; border-radius:11px; text-align:left; font-weight:550; }
+.quiz-options button::before { content:attr(data-letter); flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:6px; font: .89rem var(--mono); color:#c2dbe8; background:#14232b; border:1px solid #567181; }
+.quiz-options [data-result="correct"] { border-color:#6fedbf; background:#1e4337; }
+.quiz-options [data-result="correct"]::before { content:"✓"; color:#97fada; border-color:#70d9b6; }
+.quiz-options [data-result="incorrect"] { border-color:#e38b64; background:#452c28; }
+.quiz-options [data-result="incorrect"]::before { content:"×"; color:#ffac84; border-color:#dc9471; }
+.quiz-feedback:not(:empty) { color:#ffd2af; margin-top:14px; font-size:.95rem; }
+.quiz-feedback[data-result="correct"] { color:#a3f4d7; }
+#quiz-reveal,#exam-next { margin:17px 0 4px; width:100%; min-height:47px; }
+#score { margin:18px 0 9px; }
+#results-list { display:grid; margin-block:16px; }
+#results-list div { display:flex; gap:12px; align-items:center; justify-content:space-between; font-size:.92rem; padding-block:8px; border-top:1px solid var(--line); }
+#results-list small { flex:none; color:var(--muted); }
+.hit { color: #abf7d6; }
+.miss { color: #ffaf89; }
+.focus-mode .sidebar,.focus-mode .toolbar,.focus-mode .block-select { display:none; }
+.focus-mode .layout { max-width:890px; margin:auto; grid-template-columns:minmax(0,1fr); }
+.focus-mode .page { padding-top:clamp(24px,8vh,88px); }
+@media (hover:hover) {
+  .utility:not(:disabled):hover,.hint:hover,.mask-toggle:hover,.control.arrow:not(:disabled):hover,.masked-term:hover { border-color:#90b5bf; }
+  .mode:not([aria-pressed="true"]):hover,.block-option:not([aria-pressed="true"]):hover,.quiz-options button:not([aria-disabled="true"]):hover { background-color:#233844; }
+  .exam:hover { border-color:#ffc08b; box-shadow:0 4px 18px #ff913825; }
+  .control.flip:hover,.grade:hover { filter:brightness(1.075); }
+}
+@media (min-width:921px) and (max-height:850px) {
+  .site-head .wrap { min-height:63px; }
+  .page { padding-block:22px; }
+  .toolbar { margin-bottom:17px; }
+  .round-track { margin-bottom:16px; }
+  .face { padding-block:29px; min-height:clamp(310px,43vh,360px); }
+  .sidebar { gap:12px; }
+  .panel,.exam { padding-block:14px; }
+  .topics { padding-bottom:8px; }
+  .block-option { min-height:36px; }
+  .progress { gap:9px 5px; }
+  .rule { margin-top:16px; }
+}
+@media (max-width:1100px) {
+  .wrap { width:calc(100% - 48px); }
+  .layout { grid-template-columns:minmax(0,1fr) 281px; gap:22px; }
+  .progress { padding-inline:13px; }
+  .best,.challenge-total { font-size:.715rem; }
+  .block-option { font-size:.8rem; padding-inline:7px; }
+  .site-tag { display:none; }
+  .question { font-size:clamp(1.5rem,2.9vw,2.08rem); }
+  .question.long { font-size:1.43rem; }
+}
+@media (max-width:920px) {
+  .wrap { width:min(730px,calc(100% - 40px)); }
+  .site-head .wrap { min-height:66px; }
+  .brand-name { max-width:24ch; }
+  .layout,.focus-mode .layout { display:flex; flex-direction:column; align-items:stretch; gap:17px; }
+  .page { padding-block:20px; }
+  .sidebar { order:-1; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
+  .sidebar .topics,.progress h2,.progress .best,.progress .challenge-total,.progress progress { display:none; }
+  .progress { padding:10px 11px; gap:5px 9px; }
+  .metric { padding:0; }
+  .metric + .metric { padding-left:10px; }
+  .metric strong { font-size:1.1rem; }
+  .metric span { font-size:.73rem; }
+  .collection { padding-top:5px; }
+  .collection summary,.collection summary span { font-size:.74rem; }
+  .collection-grid { grid-template-columns:repeat(3,1fr); }
+  .exam { height:91px; padding:12px; gap:10px; }
+  .exam strong { font-size:1.05rem; }
+  .exam small { font-size:.78rem; }
+  .toolbar { margin-bottom:12px; }
+  .block-select { display:block; margin-bottom:16px; }
+  .block-select select { width:100%; font-weight:600; font-size:.93rem; padding:8px 12px; background:var(--surface); color:#d6f5ed; border:1px solid #3a4e5b; border-radius:9px; min-height:43px; }
+  .round-track { margin-bottom:15px; }
+  .position { margin-bottom:11px; }
+  .face { min-height:310px; }
+  .question { font-size:1.9rem; }
+  .rule { row-gap:10px; }
+  .keyboard-rule { flex-basis:100%; }
+}
+@media (max-width:600px) {
+  .wrap { width:calc(100% - 28px); }
+  .site-head .wrap { min-height:68px; gap:9px; }
+  .brand-mark { width:35px; height:33px; font-size:1rem; }
+  .brand-name { max-width:25ch; font-size:.92rem; }
+  .header-actions { gap:6px; }
+  .header-actions .utility { font-size:.78rem; padding-inline:8px; gap:4px; min-height:40px; }
+  .header-actions .sound { width:40px; }
+  .header-actions .symbol { font-size:1.36rem; }
+  #sound-label { display:none; }
+  .sound[aria-pressed="false"] .symbol { color:#90a2ae; text-decoration:line-through; }
+  .exam { grid-template-columns:1fr auto; padding:10px; gap:4px; }
+  .exam-icon { display:none; }
+  .exam small { font-size:.7rem; }
+  .progress { padding:10px; }
+  .metric span { font-size:.68rem; }
+  .modes { padding:3px; gap:0; }
+  .mode { font-size:.8rem; padding:0 9px; }
+  .shuffle { padding:0 9px; font-size:.8rem; gap:5px; }
+  .round-track { font-size:.7rem; gap:9px; }
+  .block-label { font-size:1.3rem; }
+  .card-count { font-size:.78rem; }
+  .face { padding:20px; min-height:278px; }
+  .face[aria-hidden="true"] { position:absolute; inset:0; min-height:0; }
+  .token-art { width:90px; top:1px; right:4px; transform:none; }
+  .face-top { flex-direction:column; align-items:flex-start; gap:5px; min-height:53px; }
+  .face-label,.reference,.answer-origin { font-size:.72rem; }
+  .question,.question.medium,.question.long { width:100%; max-width:none; margin-block:16px 22px; }
+  .question { font-size:clamp(1.5rem,6.7vw,1.95rem); }
+  .question.medium { font-size:1.46rem; }
+  .question.long { font-size:1.3rem; }
+  .face-tools { width:100%; }
+  .hint,.hint-copy,.mask-toggle { padding-inline:10px; font-size:.82rem; }
+  .hint-copy { padding:0; }
+  .answer-tools { gap:8px; }
+  .back .face-label { font-size:1.1rem; }
+  .answer { font-size:1rem; }
+  .actions { grid-template-columns:46px 1fr 46px; gap:7px; margin-top:26px; }
+  .control,.grade { min-height:47px; font-size:.9rem; padding:0 8px; }
+  .grade { gap:5px; }
+  .rule { margin-top:16px; font-size:.74rem; }
+  .summary-actions { gap:9px; }
+  .empty { padding:21px; }
+  #results-list div { font-size:.83rem; }
+  .quiz-options button { font-size:.91rem; }
+}
+@media (max-width:380px) {
+  .header-actions .focus-toggle > span:first-child,.shuffle .symbol,.exam-play { display:none; }
+  .brand-name { font-size:.82rem; }
+  .mode { padding-inline:6px; font-size:.75rem; }
+  .metric + .metric { padding-left:4px; }
+  .progress { padding-inline:7px; }
+  .sidebar { gap:7px; }
+  .exam { padding:8px; }
+  .mask-toggle { padding-inline:6px; font-size:.73rem; }
+  .grade { font-size:.81rem; }
+}
+@media (pointer:coarse) {
+  .keyboard-rule,.confetti-button kbd { display:none; }
+  .gesture-rule { display:block; flex-basis:100%; text-align:center; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .burst { display:none; }
+  button,.quiz[open],.metric.streak.pop,body:not(.motion-quiet) .round-reward { animation:none; transition:none; }
+}
 </style>
 </head>
 <body>
   <header class="site-head">
     <div class="wrap">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">Balotario de estudio</span>
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <h1 class="brand-name">Tecnologías de Construcción de Software</h1>
       <div class="header-actions">
         <span class="site-tag" id="deck-size"></span>
         <button type="button" class="utility focus-toggle" id="focus-mode" aria-label="Modo foco" aria-pressed="false"><span aria-hidden="true">⌖</span><span id="focus-label">Foco</span></button>
@@ -852,9 +530,6 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
     </div>
   </header>
   <main class="wrap page">
-    <header class="intro">
-      <h1>Metodología de <span>la investigación</span></h1>
-    </header>
     <div class="layout">
       <section class="study" aria-label="Tarjetas de estudio">
         <div class="toolbar">
@@ -866,11 +541,11 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
           <button type="button" class="utility shuffle" id="shuffle" aria-pressed="false"><span class="symbol" aria-hidden="true">⤨</span> Mezclar</button>
         </div>
         <label class="block-select">
-          <span class="visually-hidden">Bloque de estudio</span>
+          <span class="visually-hidden">Tema de estudio</span>
           <select id="block-select"></select>
         </label>
         <div class="round-track" id="round-track" hidden>
-          <span>Tu ronda</span>
+          <span>Ronda</span>
           <div class="steps" id="steps" aria-hidden="true"></div>
           <span id="step-count"></span>
         </div>
@@ -881,23 +556,27 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
         <div class="deck" id="deck" data-face="question">
           <div class="card">
             <article class="face front" id="front" aria-hidden="false">
-              <canvas class="token-art" id="token-art" width="420" height="420" aria-hidden="true"></canvas>
-              <p class="face-label">Pregunta</p>
+              <canvas class="token-art" id="token-art" width="720" height="720" aria-hidden="true"></canvas>
+              <div class="face-top">
+                <p class="face-label">Pregunta</p>
+                <span class="reference" id="reference"></span>
+              </div>
               <h2 class="question" id="question"></h2>
               <div class="face-tools">
                 <button type="button" class="hint" id="hint" aria-expanded="false" aria-controls="hint-copy">
                   <span class="symbol" aria-hidden="true">✧</span> Pista
                 </button>
-                <button type="button" class="hint challenge-launch" id="quiz-open" aria-haspopup="dialog"><span aria-hidden="true">ϟ</span> Jugar reto</button>
+                <button type="button" class="hint challenge-launch" id="quiz-open" aria-haspopup="dialog"><span aria-hidden="true">▷</span> Resolver caso</button>
                 <span class="hint-copy" id="hint-copy" aria-live="polite" hidden></span>
               </div>
             </article>
             <article class="face back" id="back" aria-hidden="true" inert>
               <div class="answer-tools">
-                <h2 class="face-label">Respuesta</h2>
+                <h2 class="face-label" id="answer-term">Respuesta</h2>
                 <button type="button" class="mask-toggle" id="mask-toggle" aria-pressed="false" aria-controls="answer">Tapar claves</button>
               </div>
               <div class="answer" id="answer"></div>
+              <div class="answer-origin"><span id="answer-reference"></span><a id="extra-source" target="_blank" rel="noopener noreferrer" hidden></a></div>
             </article>
           </div>
           <div class="burst" id="card-burst" aria-hidden="true"></div>
@@ -935,7 +614,12 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
           <span class="gesture-rule">Toca para voltear · Desliza para cambiar de tarjeta</span>
         </p>
       </section>
-      <aside class="sidebar" aria-label="Progreso y bloques">
+      <aside class="sidebar" aria-label="Simulacro, progreso y temas">
+        <button type="button" class="exam" id="exam" aria-haspopup="dialog">
+          <span class="exam-icon" aria-hidden="true"></span>
+          <span><strong>Simulacro</strong><small>7 casos · Uno por tema</small></span>
+          <span class="exam-play" aria-hidden="true">▶</span>
+        </button>
         <section class="panel progress" aria-labelledby="progress-title">
           <h2 id="progress-title">Tu progreso</h2>
           <div class="metrics">
@@ -946,13 +630,13 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
           <p class="best" id="best"></p>
           <p class="challenge-total" id="challenge-total"></p>
           <details class="collection" id="collection">
-            <summary>Insignias <span id="collection-count">0/10</span></summary>
-            <p>Domina todas las tarjetas de un bloque para ganar su insignia.</p>
+            <summary>Insignias <span id="collection-count">0/7</span></summary>
+            <p>Domina todas las tarjetas de un tema para ganar su insignia.</p>
             <div class="collection-grid" id="collection-grid"></div>
           </details>
         </section>
         <nav class="panel topics" aria-labelledby="topics-title">
-          <h2 id="topics-title">Bloques</h2>
+          <h2 id="topics-title">Temas</h2>
           <ul class="block-list" id="block-list"></ul>
         </nav>
       </aside>
@@ -960,259 +644,321 @@ body:not(.motion-quiet) .round-reward { animation: round-coin .48s var(--ease) v
     <noscript><p>Activa JavaScript en el navegador para voltear las tarjetas.</p></noscript>
   </main>
   <dialog class="quiz" id="quiz" aria-labelledby="quiz-title" aria-describedby="quiz-prompt">
-    <div class="quiz-head"><h2 id="quiz-title"><span aria-hidden="true">ϟ</span> Reto de memoria</h2><button type="button" id="quiz-close" class="utility" aria-label="Cerrar reto">×</button></div>
+    <div class="quiz-head"><h2 id="quiz-title">Caso práctico</h2><button type="button" id="quiz-close" class="utility" aria-label="Cerrar">×</button></div>
+    <div id="exam-track" class="steps" hidden aria-hidden="true"></div>
     <p class="quiz-prompt" id="quiz-prompt"></p>
     <div class="quiz-options" id="quiz-options" role="group" aria-label="Elige una respuesta"></div>
     <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
-    <button type="button" class="control flip" id="quiz-reveal">Ver respuesta del balotario <span aria-hidden="true">↻</span></button>
+    <button type="button" class="control flip" id="quiz-reveal">Ver respuesta de la tarjeta <span aria-hidden="true">↻</span></button>
+    <button type="button" class="control flip" id="exam-next" hidden>Siguiente caso →</button>
+    <section id="exam-result" hidden aria-live="polite">
+      <h3 id="score"></h3>
+      <p id="score-copy"></p>
+      <div id="results-list"></div>
+      <div class="summary-actions">
+        <button type="button" id="retry" class="control flip">Otro simulacro</button>
+        <button type="button" id="review-missed" class="control">Repasar errores</button>
+      </div>
+    </section>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="visually-hidden" id="card-announcement" role="status" aria-live="polite"></div>
-  <script type="application/json" id="deck-data">{"blocks":[{"id":"I","title":"Fundamentos epistemológicos y enfoques de investigación científica"},{"id":"II","title":"Identificación y planteamiento del problema de investigación"},{"id":"III","title":"Objetivos, justificación e hipótesis de investigación"},{"id":"IV","title":"Búsqueda, selección y evaluación de información científica"},{"id":"V","title":"Antecedentes, estado del arte y marco teórico"},{"id":"VI","title":"Variables, categorías y matrices metodológicas"},{"id":"VII","title":"Tipos, alcances y diseños de investigación"},{"id":"VIII","title":"Población, muestra y selección de participantes"},{"id":"IX","title":"Técnicas, instrumentos y rigor científico"},{"id":"X","title":"Análisis de datos, ética y comunicación científica"}],"cards":[{"block":"I","answer":[{"type":"paragraph","text":"La epistemología es la rama de la filosofía que estudia la naturaleza, el origen, los fundamentos, la validez y los límites del conocimiento. En la investigación científica permite comprender cómo se produce el conocimiento, qué evidencias permiten fundamentarlo y qué criterios se utilizan para determinar su validez. También orienta la selección del enfoque y del diseño metodológico."}],"id":1,"question":"¿Qué es la epistemología y qué importancia tiene en la investigación científica?"},{"block":"I","answer":[{"type":"bullet","text":"Positivismo: sostiene que el conocimiento científico debe fundamentarse en hechos observables y procedimientos sistemáticos de comprobación."},{"type":"bullet","text":"Interpretativismo: busca comprender los significados que las personas construyen y atribuyen a sus experiencias dentro de determinados contextos."},{"type":"paragraph","text":"El positivismo suele relacionarse con la investigación cuantitativa, mientras que el interpretativismo se vincula con la investigación cualitativa."}],"id":2,"question":"¿Cuál es la diferencia entre el paradigmas positivista e interpretativo?"},{"block":"I","answer":[{"type":"paragraph","text":"El razonamiento deductivo parte de principios generales para derivar conclusiones particulares; se utiliza frecuentemente para formular y contrastar hipótesis. El inductivo parte de observaciones particulares para construir patrones, categorías o explicaciones generales."},{"type":"paragraph","text":"Los tres razonamientos pueden utilizarse en distintos enfoques de investigación."}],"id":3,"question":"¿Qué diferencias existen entre los razonamientos deductivo e inductivo, y cómo se aplican en la investigación?"},{"block":"I","answer":[{"type":"paragraph","text":"Debe considerar la naturaleza del problema, las preguntas de investigación, los objetivos, el conocimiento previo sobre el fenómeno, el tipo de información requerida y los recursos disponibles."},{"type":"paragraph","text":"El enfoque cuantitativo resulta pertinente cuando se pretende medir, comparar o establecer relaciones entre variables. El cualitativo cuando se busca comprender experiencias, significados o procesos. El mixto cuando la integración de ambos enfoques proporciona una comprensión más completa del problema."},{"type":"paragraph","text":"La elección no debe depender exclusivamente de las preferencias personales del investigador."}],"id":4,"question":"¿Qué criterios debe considerar un investigador para elegir entre un enfoque cuantitativo, cualitativo o mixto?"},{"block":"II","answer":[{"type":"paragraph","text":"La situación problemática es una condición de la realidad que genera preocupación o requiere comprensión. El tema es el asunto general seleccionado para investigar. El problema científico es una interrogante delimitada que surge de una necesidad de conocimiento y puede abordarse mediante procedimientos científicos."},{"type":"paragraph","text":"Por ejemplo:"},{"type":"bullet","text":"Situación problemática: disminución de las exportaciones de determinadas empresas."},{"type":"bullet","text":"Tema: competitividad exportadora de las pequeñas empresas."},{"type":"bullet","text":"Problema científico: ¿Qué relación existe entre las capacidades de innovación y la competitividad exportadora de las pequeñas empresas de Arequipa?"}],"id":6,"question":"¿Cuál es la diferencia entre una situación problemática, un tema de investigación y un problema científico?"},{"block":"II","answer":[{"type":"paragraph","text":"Es una insuficiencia, contradicción o aspecto no resuelto dentro del conocimiento científico disponible. Se identifica mediante una revisión crítica de la literatura, comparando resultados, teorías, metodologías, poblaciones y contextos estudiados."},{"type":"paragraph","text":"Una brecha puede ser teórica, empírica, metodológica o contextual. Su identificación debe estar respaldada por evidencias bibliográficas y no solamente por la percepción del investigador."}],"id":7,"question":"¿Qué es una brecha de conocimiento científico y cómo se identifica?"},{"block":"II","answer":[{"type":"paragraph","text":"Debe contener la contextualización del fenómeno, evidencias de su existencia, antecedentes científicos relevantes, identificación de sus características o posibles causas, consecuencias, vacíos de conocimiento, delimitación del estudio y fundamentación de la necesidad de investigar."},{"type":"paragraph","text":"Los datos, afirmaciones y argumentos deben sustentarse en fuentes confiables y verificables."}],"id":8,"question":"¿Qué elementos debe contener la descripción de la realidad problemática?"},{"block":"II","answer":[{"type":"paragraph","text":"Debe ser claro, preciso, delimitado, relevante, viable, susceptible de investigación y sustentado en evidencias. Además, debe guardar coherencia con los objetivos, el enfoque metodológico y las posibilidades reales de obtener información, respetando los principios éticos de la investigación."}],"id":10,"question":"¿Qué condiciones debe cumplir un problema de investigación científicamente válido?"},{"block":"III","answer":[{"type":"paragraph","text":"El objetivo general debe expresar el propósito que permitirá responder al problema general. Los objetivos específicos deben corresponder a los problemas específicos y contribuir conjuntamente al cumplimiento del objetivo general."},{"type":"paragraph","text":"No deben incorporarse objetivos que no estén relacionados con las preguntas de investigación ni formularse problemas que posteriormente no serán abordados."}],"id":11,"question":"¿Qué relación debe existir entre el problema general, los problemas específicos, el objetivo general y los objetivos específicos?"},{"block":"III","answer":[{"type":"paragraph","text":"Existe una posible inconsistencia entre el objetivo y el diseño. El término «influencia» puede implicar una relación causal, mientras que un diseño transversal correlacional ordinario permite identificar asociaciones, pero no establecer por sí solo causalidad."},{"type":"paragraph","text":"Una formulación más apropiada sería:"},{"type":"paragraph","text":"«Determinar la relación entre el liderazgo y el desempeño laboral»."}],"id":12,"question":"Un estudiante formula como objetivo general «Determinar la influencia del liderazgo sobre el desempeño laboral», pero utilizará un diseño no experimental transversal correlacional. ¿Qué error metodológico podría estar cometiendo?"},{"block":"III","answer":[{"type":"paragraph","text":"La hipótesis de investigación expresa una proposición anticipada acerca del fenómeno estudiado. La hipótesis nula (H₀) representa una afirmación estadística de referencia, frecuentemente relacionada con la ausencia de diferencias o asociaciones. La hipótesis alterna (H₁) establece una condición diferente a la planteada por la hipótesis nula."},{"type":"paragraph","text":"Por ejemplo:"},{"type":"bullet","text":"H₀: No existe correlación poblacional entre el clima organizacional y la satisfacción laboral."},{"type":"bullet","text":"H₁: Existe correlación poblacional entre el clima organizacional y la satisfacción laboral."}],"id":14,"question":"¿Qué diferencias existen entre una hipótesis de investigación, una hipótesis nula y una hipótesis alternativa?"},{"block":"III","answer":[{"type":"paragraph","text":"No. Las investigaciones cuantitativas formulan hipótesis cuando sus preguntas, objetivos y alcances requieren contrastar proposiciones. Los estudios exploratorios y determinados estudios descriptivos pueden realizarse sin hipótesis."},{"type":"paragraph","text":"En las investigaciones cualitativas generalmente no se formulan hipótesis estadísticas previas. Dependiendo del diseño, pueden utilizarse preguntas orientadoras, proposiciones o supuestos que se refinan durante la investigación."}],"id":15,"question":"¿Todas las investigaciones cuantitativas y cualitativas deben formular hipótesis? Fundamente su respuesta."},{"block":"IV","answer":[{"type":"paragraph","text":"Una fuente primaria presenta información original, como un artículo que comunica los resultados de una investigación empírica. Una fuente secundaria analiza, interpreta o sintetiza fuentes primarias, como una revisión sistemática. Una fuente terciaria organiza o compila información procedente de otras fuentes, como determinadas enciclopedias, directorios y repertorios bibliográficos."}],"id":16,"question":"¿Cuál es la diferencia entre una fuente primaria, secundaria y terciaria de información científica?"},{"block":"IV","answer":[{"type":"paragraph","text":"Scopus y Web of Science son plataformas de indexación bibliográfica y análisis de citaciones que aplican criterios de selección de publicaciones. SciELO es una red de colecciones de revistas científicas que promueve el acceso abierto. Google Académico es un buscador especializado que recupera documentos académicos de diversas fuentes."},{"type":"paragraph","text":"La presencia de un documento en Google Académico no garantiza por sí misma su calidad científica."}],"id":17,"question":"¿Cuál es la diferencia entre Scopus, Web of Science, SciELO y Google Académico?"},{"block":"IV","answer":[{"type":"paragraph","text":"Son operadores que permiten combinar términos para recuperar información de manera organizada."},{"type":"bullet","text":"AND: recupera documentos que contienen ambos términos."},{"type":"bullet","text":"OR: recupera documentos que contienen uno o ambos términos."},{"type":"bullet","text":"NOT: excluye determinados términos."},{"type":"paragraph","text":"Por ejemplo:"},{"type":"paragraph","text":"(\"social responsibility\" OR \"corporate sustainability\") AND \"competitiveness\""},{"type":"paragraph","text":"Esta estrategia permite localizar investigaciones sobre responsabilidad social o sostenibilidad empresarial relacionadas con la competitividad."}],"id":18,"question":"¿Qué son los operadores booleanos y cómo se utilizan en una búsqueda científica?"},{"block":"IV","answer":[{"type":"paragraph","text":"Los cuartiles clasifican las revistas científicas en cuatro grupos según su posición relativa dentro de una categoría temática, un año y un sistema de evaluación determinado."},{"type":"paragraph","text":"Q1 representa aproximadamente el 25 % superior de las revistas clasificadas, seguido de Q2, Q3 y Q4."},{"type":"paragraph","text":"Sin embargo, el cuartil de una revista no garantiza automáticamente la calidad metodológica de cada artículo publicado en ella."}],"id":19,"question":"¿Qué significa que una revista científica pertenezca al cuartil Q1, Q2, Q3 o Q4?"},{"block":"V","answer":[{"type":"paragraph","text":"La revisión narrativa integra e interpreta conocimientos científicos mediante procedimientos que pueden ser flexibles. La revisión sistemática utiliza una pregunta definida y procedimientos explícitos de búsqueda, selección, evaluación y síntesis de estudios, los cuales pueden ser replicables por otros autores y obtener los mismos o similares resultados."},{"type":"paragraph","text":"La revisión sistemática busca reducir sesgos y facilitar la transparencia y reproducibilidad del proceso."}],"id":22,"question":"¿Cuál es la diferencia entre una revisión narrativa y una revisión sistemática de literatura?"},{"block":"V","answer":[{"type":"paragraph","text":"PRISMA es una guía para comunicar de manera transparente y completa las revisiones sistemáticas. Orienta la presentación de los procedimientos de identificación, selección, evaluación e inclusión de estudios y de los resultados de la revisión."},{"type":"paragraph","text":"No constituye por sí misma un método completo de investigación ni garantiza automáticamente la calidad de una revisión sistemática."}],"id":23,"question":"¿Qué es PRISMA y cuál es su función en una revisión sistemática?"},{"block":"V","answer":[{"type":"paragraph","text":"Porque su finalidad es construir una visión integrada y crítica del conocimiento disponible. Debe comparar enfoques teóricos, metodologías, resultados, coincidencias, contradicciones y limitaciones."},{"type":"paragraph","text":"Una sucesión de resúmenes no permite identificar adecuadamente las relaciones entre investigaciones ni fundamentar la brecha de conocimiento."}],"id":24,"question":"¿Por qué el estado del arte no debe limitarse a presentar resúmenes individuales de artículos científicos?"},{"block":"V","answer":[{"type":"paragraph","text":"La teoría debe ser pertinente al problema, compatible con el enfoque metodológico, suficientemente desarrollada, conceptualmente coherente y útil para comprender, explicar o interpretar el fenómeno investigado."},{"type":"paragraph","text":"Su elección debe justificarse mediante literatura científica y no únicamente porque haya sido utilizada en investigaciones anteriores."}],"id":25,"question":"¿Qué criterios permiten seleccionar una teoría para fundamentar una investigación?"},{"block":"VI","answer":[{"type":"table","rows":[["Tipo de variable","Función"],["Independiente","Representa un factor explicativo, predictor o manipulado, según el diseño."],["Dependiente","Representa el resultado que se pretende explicar o estudiar."],["De control","Se considera para reducir explicaciones alternativas o controlar posibles factores de confusión."]]},{"type":"paragraph","text":"La denominación de una variable como independiente no demuestra por sí sola que exista causalidad."}],"id":26,"question":"¿Cuál es la diferencia entre una variable independiente, dependiente, y de control?"},{"block":"VI","answer":[{"type":"paragraph","text":"Es el proceso mediante el cual un concepto abstracto se transforma en elementos susceptibles de observación o medición. Comprende la definición conceptual, definición operacional, dimensiones cuando corresponda, indicadores, procedimientos e instrumentos de medición."},{"type":"paragraph","text":"Su importancia radica en que permite establecer cómo se obtendrá evidencia empírica sobre cada variable y garantizar la coherencia entre la teoría y la medición."}],"id":27,"question":"¿En qué consiste la operacionalización de variables y cuál es su importancia?"},{"block":"VI","answer":[{"type":"paragraph","text":"La matriz de consistencia permite verificar la coherencia lógica entre el problema, los objetivos, las hipótesis cuando corresponda y la metodología. La matriz de operacionalización establece cómo serán observadas o medidas las variables. La matriz de categorización organiza las categorías, subcategorías y otros elementos que orientan la obtención y el análisis de información cualitativa."},{"type":"paragraph","text":"La matriz de categorización no debe convertirse necesariamente en una matriz de medición cuantitativa."}],"id":30,"question":"¿Cuál es la diferencia entre una matriz de consistencia, una matriz de operacionalización de variables y una matriz de categorización?"},{"block":"VII","answer":[{"type":"paragraph","text":"Porque la correlación indica que dos variables presentan una asociación estadística, pero no permite establecer automáticamente que una sea la causa de la otra."},{"type":"paragraph","text":"La relación puede deberse a variables de confusión, causalidad inversa, sesgos o coincidencias. Para fundamentar una explicación causal se requiere evidencia adicional, como precedencia temporal, un diseño apropiado y control de explicaciones alternativas."}],"id":32,"question":"¿Por qué una correlación estadísticamente significativa entre dos variables no demuestra necesariamente una relación causal?"},{"block":"VII","answer":[{"type":"paragraph","text":"En un diseño experimental verdadero se manipula deliberadamente una variable y se asigna aleatoriamente a los participantes a las condiciones experimentales, procurando controlar factores externos."},{"type":"paragraph","text":"En un diseño cuasiexperimental existe una intervención, pero generalmente no se realiza una asignación aleatoria completa."},{"type":"paragraph","text":"En un diseño preexperimental existe una intervención con mecanismos de control limitados, lo que reduce la posibilidad de descartar explicaciones alternativas."}],"id":33,"question":"¿Qué diferencias existen entre un diseño experimental, cuasiexperimental y preexperimental?"},{"block":"VII","answer":[{"type":"paragraph","text":"El diseño transversal recoge información en un momento o periodo determinado. El diseño longitudinal obtiene información en diferentes momentos para analizar cambios, tendencias o procesos temporales."},{"type":"paragraph","text":"El diseño longitudinal permite examinar la evolución de un fenómeno, aunque no garantiza por sí solo que puedan establecerse relaciones causales."}],"id":34,"question":"¿Cuál es la diferencia entre un diseño transversal y un diseño longitudinal?"},{"block":"VIII","answer":[{"type":"paragraph","text":"El universo comprende el conjunto total de elementos de interés. La población corresponde a los elementos a los que el investigador puede acceder. La muestra es el subconjunto seleccionado para el estudio."}],"id":36,"question":"¿Cuál es la diferencia entre universo, población y muestra?"},{"block":"VIII","answer":[{"type":"paragraph","text":"En el muestreo probabilístico, las unidades de la población tienen probabilidades conocidas y no nulas de selección. Esto permite realizar inferencias estadísticas bajo determinadas condiciones."},{"type":"paragraph","text":"En el muestreo no probabilístico, la selección responde a criterios de accesibilidad, pertinencia, conveniencia u otras decisiones metodológicas. Por ello, las posibilidades de generalización estadística son más limitadas."},{"type":"paragraph","text":"Una muestra numerosa no se convierte automáticamente en representativa."}],"id":37,"question":"¿Cuál es la diferencia entre el muestreo probabilístico y el no probabilístico, y qué implicaciones tiene cada uno?"},{"block":"VIII","answer":[{"type":"paragraph","text":"Depende del objetivo y del análisis estadístico previsto. Entre los factores principales se encuentran el tamaño de la población, nivel de confianza, margen de error, variabilidad esperada, tamaño del efecto, potencia estadística, diseño de muestreo y posibles pérdidas de participantes."},{"type":"paragraph","text":"No existe una fórmula universal que pueda aplicarse correctamente a todas las investigaciones cuantitativas."}],"id":38,"question":"¿Qué factores deben considerarse para determinar el tamaño de una muestra cuantitativa?"},{"block":"VIII","answer":[{"type":"paragraph","text":"Es una condición del proceso de recolección y análisis en la cual la información adicional deja de aportar elementos sustancialmente nuevos, según el propósito y diseño del estudio."},{"type":"paragraph","text":"Su evaluación puede realizarse considerando la aparición de nuevos códigos, categorías, significados o propiedades teóricas. No depende exclusivamente del número de entrevistas realizadas ni constituye un criterio obligatorio para todos los diseños cualitativos."}],"id":39,"question":"¿Qué es la saturación de información en la investigación cualitativa?"},{"block":"VIII","answer":[{"type":"paragraph","text":"No necesariamente. La suficiencia de ocho participantes depende de los objetivos, la especificidad del grupo, el diseño metodológico, la riqueza de la información, la profundidad del análisis y la justificación de los criterios de selección."},{"type":"paragraph","text":"Una muestra cualitativa no debe evaluarse utilizando automáticamente los criterios estadísticos propios de una investigación cuantitativa."}],"id":40,"question":"¿Es metodológicamente incorrecto desarrollar una investigación cualitativa con ocho participantes? Justifique su respuesta."},{"block":"IX","answer":[{"type":"paragraph","text":"La técnica es el mecanismo utilizado para obtener información. El instrumento es la herramienta mediante la cual se registra dicha información. El procedimiento establece la secuencia de actividades y condiciones bajo las cuales se aplicará la técnica y el instrumento."},{"type":"paragraph","text":"Por ejemplo, en una entrevista semiestructurada, la entrevista es la técnica, la guía de entrevista es el instrumento y el procedimiento comprende la selección de participantes, consentimiento, aplicación, registro y transcripción."}],"id":41,"question":"¿Cuál es la diferencia entre técnica, instrumento y procedimiento de recolección de datos?"},{"block":"IX","answer":[{"type":"paragraph","text":"El juicio de expertos permite evaluar la pertinencia, claridad, relevancia y coherencia de los ítems respecto del fenómeno investigado."},{"type":"paragraph","text":"La prueba piloto consiste en aplicar preliminarmente el instrumento a participantes con características pertinentes para identificar dificultades de comprensión, problemas operativos y, cuando corresponda, obtener evidencias preliminares sobre su confiabilidad."},{"type":"paragraph","text":"Ambos procedimientos son complementarios."}],"id":44,"question":"¿Cuál es la diferencia entre la validación mediante juicio de expertos y la aplicación de una prueba piloto?"},{"block":"X","answer":[{"type":"paragraph","text":"La estadística descriptiva organiza, resume y presenta las características de los datos mediante frecuencias, porcentajes, medias, medianas y medidas de dispersión."},{"type":"paragraph","text":"La estadística inferencial permite estimar parámetros, contrastar hipótesis y formular conclusiones sobre una población o un modelo, considerando la incertidumbre y los supuestos correspondientes."},{"type":"paragraph","text":"Una investigación cuantitativa puede utilizar ambas o solamente estadística descriptiva, dependiendo de sus objetivos."}],"id":46,"question":"¿Cuál es la diferencia entre estadística descriptiva e inferencial, y cuándo debe utilizarse cada una?"},{"block":"X","answer":[{"type":"paragraph","text":"La codificación consiste en identificar y etiquetar segmentos de información relevantes. La categorización permite organizar los códigos en agrupaciones conceptuales para interpretar el fenómeno. La triangulación consiste en contrastar distintas fuentes, técnicas, investigadores o perspectivas teóricas para enriquecer y fortalecer el análisis."},{"type":"paragraph","text":"Estos procedimientos deben mantenerse vinculados con las preguntas de investigación y las evidencias originales, evitando imponer interpretaciones que los datos no respaldan."}],"id":48,"question":"¿En qué consisten la codificación, categorización y triangulación en la investigación cualitativa?"},{"block":"X","answer":[{"type":"paragraph","text":"Los resultados presentan los hallazgos obtenidos mediante los procedimientos de análisis. La discusión interpreta los hallazgos, los contrasta con investigaciones previas y teorías, y examina sus implicaciones y limitaciones."},{"type":"paragraph","text":"Las conclusiones sintetizan las respuestas a las preguntas y objetivos de investigación. Las recomendaciones proponen acciones o futuras investigaciones fundamentadas en los resultados."},{"type":"paragraph","text":"No deben formularse conclusiones ni recomendaciones que carezcan de respaldo en las evidencias obtenidas."}],"id":49,"question":"¿Qué diferencias existen entre los resultados, la discusión, las conclusiones y las recomendaciones de una investigación?"}]}</script>
+  <script type="application/json" id="deck-data">{"blocks":[{"id":"I","title":"Streams de objetos","short":"Streams de objetos","length":6},{"id":"II","title":"Ejecución en paralelo","short":"Ejecución en paralelo","length":7},{"id":"III","title":"Sincronización","short":"Sincronización","length":6},{"id":"IV","title":"Ejecución paralela de pruebas","short":"Pruebas en paralelo","length":6},{"id":"V","title":"Colas de mensajes","short":"Colas de mensajes","length":8},{"id":"VI","title":"Gestión de autenticación","short":"Gestión de autenticación","length":10},{"id":"VII","title":"API Gateway y patrón BFF","short":"API Gateway y BFF","length":10}],"cards":[{"id":1,"block":"I","question":"¿Cómo procesarías un archivo de 8 GB si solo tienes 2 GB de RAM?","pages":"2–3","term":"Stream","a":["Usaría un **stream** para leer y procesar los datos **por fragmentos** a medida que llegan.","Así puedo empezar antes de recibir el archivo completo y mantener bajo el uso de **memoria**."],"hint":"Piensa en cómo comienza a reproducirse un video mientras se descarga.","quiz":["Una API va enviando partes de un informe y el navegador las procesa a medida que llegan. ¿Qué concepto describe esta entrega?","Streaming","Ejecución en varios núcleos","Bloqueo de recursos","La pista es el flujo de fragmentos que se pueden procesar mientras siguen llegando datos."]},{"id":2,"block":"I","question":"¿Qué ganas al procesar un video mientras todavía se descarga?","pages":"2–3","term":"Procesamiento incremental","a":["El **procesamiento incremental** permite mostrar los primeros fragmentos enseguida.","Al mantener solo una parte en **RAM**, el servicio puede atender más flujos. La velocidad final también depende de la red y del procesamiento."],"hint":"Distingue el tiempo hasta ver el primer cuadro del tiempo total de descarga.","quiz":["Dos servidores envían el mismo archivo. Uno lo carga entero en RAM y el otro lo envía por partes. ¿Qué ventaja directa tiene el segundo?","Menor memoria por transferencia","Más núcleos físicos disponibles","Entrega instantánea del archivo completo","Procesar fragmentos permite liberar memoria conforme avanza la transferencia."]},{"id":3,"block":"I","question":"En Node.js, ¿qué hace fs.createReadStream('archivo.txt')?","pages":"4","term":"Stream de lectura","a":["Abre un **stream de lectura** que obtiene fragmentos del archivo.","Al escuchar el evento **data**, la función recibe un **chunk**. En el ejemplo, chunk.toString() muestra ese fragmento como texto."],"hint":"Fíjate en el origen de los datos y en qué recibe el callback.","quiz":["En lectura.on('data', chunk => …), ¿qué representa chunk?","El fragmento recibido en ese evento","La ruta del archivo de destino","La confirmación del final del archivo","El evento data entrega una porción del contenido al callback."],"code":"const lectura = fs.createReadStream('archivo.txt');\nlectura.on('data', chunk => console.log(chunk.toString()));"},{"id":4,"block":"I","question":"¿Qué diferencia hay entre write() y end() en un stream de escritura?","pages":"4","term":"Stream de escritura","a":["Con **createWriteStream()** creas el destino. Cada llamada a **write()** aporta datos.","Con **end()** indicas que terminaste de enviar datos para que el stream complete la escritura."],"hint":"Una operación se puede repetir. La otra marca el cierre.","quiz":["Tu programa está generando salida.txt. Ya envió el último fragmento con write(). ¿Cómo señala que terminó?","escritura.end()","fs.createReadStream()","escritura.on('data', callback)","end() indica que ya no se enviarán más datos al destino."],"code":"const salida = fs.createWriteStream('salida.txt');\nsalida.write('Hola mundo');\nsalida.end();"},{"id":5,"block":"I","question":"En lectura.pipe(escritura), ¿hacia dónde viajan los datos?","pages":"4","term":"Conexión con pipe()","a":["Desde el **origen de lectura** hacia el **destino de escritura**.","En la copia de archivos, **pipe()** conecta entrada.txt con copia.txt y va transfiriendo los fragmentos."],"hint":"Lee la expresión desde el objeto que llama al método hasta su argumento.","quiz":["Tienes un stream origen y un stream destino. ¿Qué instrucción copia los datos en la dirección correcta?","origen.pipe(destino)","destino.pipe(origen)","origen.end(destino)","El flujo que produce los datos invoca pipe() y recibe como argumento el destino."],"code":"const origen = fs.createReadStream('entrada.txt');\nconst destino = fs.createWriteStream('copia.txt');\norigen.pipe(destino);"},{"id":6,"block":"I","question":"En un servidor HTTP de Node.js, ¿qué hacen res.write() y res.end()?","pages":"5","term":"Respuesta HTTP","a":["**res.write()** envía una parte del cuerpo de la respuesta HTTP.","**res.end()** indica que la respuesta termina. En el ejemplo del servidor se escribe un saludo y se cierra la respuesta."],"hint":"Piensa en la respuesta HTTP como un destino al que se escribe.","quiz":["El servidor ya escribió el saludo con res.write(). ¿Qué instrucción completa la respuesta HTTP?","res.end()","req.on('data', callback)","server.listen(3000)","listen() pone al servidor a escuchar. end() termina esa respuesta concreta."]},{"id":7,"block":"I","question":"¿Cómo entrega una ruta de descarga un PDF por partes en Node.js?","pages":"5","term":"Descarga por streaming","a":["Crea un **stream de lectura** del PDF con fs.createReadStream('reporte.pdf').","Después usa **archivo.pipe(res)** para escribir en la respuesta HTTP mientras se lee el archivo."],"hint":"En la ruta /descarga, res es el destino.","quiz":["En archivo.pipe(res), ¿qué papel cumple res?","Destino de escritura HTTP","Fuente de lectura del archivo","Consumidor de una cola de mensajes","El stream del archivo produce los fragmentos y res los entrega al cliente."],"code":"app.get('/descarga', (req, res) => {\n  fs.createReadStream('reporte.pdf').pipe(res);\n});"},{"id":8,"block":"I","question":"¿Qué revisarías en un servicio de alojamiento para enviar archivos por streaming?","pages":"6","term":"Alojamiento con streams","a":["Comprueba que el entorno permita **respuestas en streaming** y que los intermediarios reenvíen los fragmentos a medida que llegan.","Un ejemplo es **Cloudflare Workers**, que admite cuerpos de respuesta basados en ReadableStream."],"hint":"¿Cuándo puede empezar el cliente a recibir el cuerpo de la respuesta?","quiz":["Un proveedor acumula todo el archivo antes de enviarlo al cliente. ¿Qué beneficio del streaming se pierde en esa entrega?","Recibir los primeros fragmentos de inmediato","Usar una URL para la descarga","Poder almacenar el archivo en disco","Si el intermediario retiene toda la respuesta, el cliente debe esperar al final para empezar a procesarla."],"source":["Ampliación · Cloudflare Workers","https://developers.cloudflare.com/workers/runtime-apis/streams/"]},{"id":9,"block":"II","question":"¿Qué diferencia hay entre avanzar en varias tareas y ejecutarlas en paralelo?","pages":"2","term":"Concurrencia y paralelismo","a":["Con **concurrencia**, varias tareas progresan en un mismo período. Un núcleo puede alternar entre ellas.","Con **paralelismo**, varias tareas se ejecutan al mismo tiempo en distintos núcleos o procesadores."],"hint":"¿Qué podría hacer un solo núcleo alternando entre solicitudes?","quiz":["Un servidor con un solo núcleo alterna entre tres solicitudes. En cada instante ejecuta instrucciones de una sola. ¿Qué observas?","Concurrencia por cambio de contexto","Paralelismo entre núcleos","Ejecución completa de cada solicitud antes de empezar otra","Las tres solicitudes avanzan por turnos. El paralelismo requeriría ejecución simultánea."]},{"id":10,"block":"II","question":"¿Por qué un bucle de 10 000 millones de iteraciones puede congelar la interfaz?","pages":"3","term":"Bloqueo del hilo principal","a":["En el modelo habitual de JavaScript, el **hilo principal** ejecuta una tarea a la vez y atiende eventos.","Un **cálculo síncrono** largo ocupa ese hilo y retrasa la respuesta a los clics."],"hint":"Piensa en quién atiende los eventos mientras se ejecuta el bucle.","quiz":["La página deja de responder justo al iniciar un cálculo local. Al terminar el cálculo, procesa los clics pendientes. ¿Qué ocurrió?","El cálculo ocupó el hilo principal","El navegador perdió la conexión con el servidor","Un Web Worker tomó el control del DOM","Mientras ejecuta el cálculo síncrono, el hilo principal tarda en atender los eventos de la interfaz."]},{"id":11,"block":"II","question":"¿Qué contiene el Call Stack y qué guarda la cola de tareas?","pages":"4","term":"Call Stack","a":["La **pila de ejecución** o Call Stack contiene las llamadas activas del código que se está ejecutando.","La **cola de tareas** mantiene trabajo pendiente, como la función de un temporizador que ya venció."],"hint":"Distingue lo que está en curso de lo que espera su turno.","quiz":["La función calcular() llama a sumar(). Mientras sumar() sigue ejecutándose, ¿dónde están registradas esas llamadas activas?","En el Call Stack","En la cola de tareas","En la cola de microtareas","La pila representa llamadas activas. Las colas contienen trabajo que aún espera ejecución."]},{"id":12,"block":"II","question":"Al programar un temporizador en el navegador, ¿quién gestiona la espera y qué hace JavaScript mientras tanto?","pages":"4","term":"Web APIs y asincronía","a":["El navegador gestiona la espera mediante sus **Web APIs**. JavaScript continúa con el **código síncrono**.","Cuando vence el plazo, la función del temporizador queda pendiente de ejecución."],"hint":"Separa la espera del temporizador de la ejecución de su función.","quiz":["Una página programa un aviso para dentro de dos segundos y actualiza el título de inmediato. ¿Qué hizo posible ese orden?","El navegador gestionó la espera mientras el código continuaba","La pila se detuvo dos segundos antes de actualizar el título","El temporizador creó un Web Worker para editar el título","Programar el aviso delega la espera al navegador y deja avanzar las instrucciones siguientes."]},{"id":13,"block":"II","question":"¿Qué hace el event loop cuando hay una tarea lista y la pila sigue ocupada?","pages":"4–5","term":"Event loop","a":["El **event loop** espera a que termine el código actual. La tarea pendiente puede ejecutarse cuando la **pila queda libre** y se han procesado las microtareas pendientes."],"hint":"¿Puede un temporizador interrumpir una función síncrona en curso?","quiz":["Un temporizador de 0 ms vence mientras se ejecuta una función larga. ¿Cuándo puede empezar su callback?","Cuando termine la ejecución actual y se vacíen las microtareas pendientes","En pleno cálculo, al cumplirse los 0 ms","Justo antes de la siguiente instrucción síncrona","Un plazo de cero permite encolar la tarea, pero el código que ya se está ejecutando debe terminar."]},{"id":14,"block":"II","question":"¿Qué se ejecuta primero, el .then() de una promesa ya resuelta o el callback de setTimeout con 0 ms?","pages":"5","term":"Microtareas y macrotareas","a":["El .then() de la promesa resuelta se encola como **microtarea**. El callback de setTimeout es una **macrotarea**.","Al terminar el código síncrono, se procesan las microtareas antes de pasar a la siguiente tarea."],"hint":"La posición en el código importa menos que la cola a la que llega cada callback.","quiz":["En el mismo script se registra primero un setTimeout de 0 ms y después un .then() sobre Promise.resolve(). ¿Qué función pendiente tiene prioridad?","El callback de la promesa","El callback del temporizador","Ambos arrancan en paralelo","El .then() entra en la cola de microtareas y se atiende antes de la tarea del temporizador."]},{"id":15,"block":"II","question":"Se imprime 1, se programa 2 con setTimeout(0), se programa 3 con Promise.resolve().then() y se imprime 4. ¿Qué orden aparece?","pages":"5","term":"Orden de ejecución","a":["**1 → 4 → 3 → 2**.","Primero salen los dos mensajes síncronos. Sigue la microtarea de la promesa y al final la tarea del temporizador."],"hint":"Primero identifica las dos impresiones directas.","quiz":["Un script imprime A, programa B con una promesa resuelta, imprime C y programa D con un temporizador de 0 ms. ¿Qué verás?","A → C → B → D","A → B → C → D","A → C → D → B","A y C se imprimen en el turno actual. B es una microtarea y D corresponde al temporizador."],"code":"console.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);"},{"id":16,"block":"II","question":"¿Cómo repartirías un cálculo pesado y la actualización de una página entre un Web Worker y el hilo principal?","pages":"6–7","term":"Web Worker y DOM","a":["El **Web Worker** realiza el cálculo en un hilo separado y comunica el resultado mediante mensajes.","El **hilo principal** recibe el resultado y modifica el **DOM**, al que el worker no tiene acceso directo."],"hint":"Una parte calcula y la otra tiene acceso a los elementos de la página.","quiz":["Una aplicación debe procesar miles de píxeles y mostrar el resultado sin dejar de responder a clics. ¿Qué diseño elegirías?","Calcular en un worker y actualizar el DOM desde el hilo principal","Calcular y editar directamente el DOM desde el worker","Ejecutar todo el cálculo en un único bucle síncrono del hilo principal","El worker libera al hilo principal del cálculo pesado. La actualización visual le corresponde al hilo principal."]},{"id":17,"block":"II","question":"Si el hilo principal envía 10 y el worker ejecuta self.postMessage(e.data * 2), ¿qué dato recibe el hilo principal y cómo?","pages":"6","term":"postMessage y onmessage","a":["Recibe **20** en e.data dentro de worker.onmessage.","**postMessage** envía el dato. El manejador **onmessage** recibe el evento con el dato en e.data."],"hint":"Sigue el mensaje de ida, la multiplicación y el mensaje de vuelta.","quiz":["El hilo principal ejecuta worker.postMessage(7). El worker responde con self.postMessage(e.data * 2). ¿Dónde aparece el 14?","En e.data del manejador worker.onmessage del hilo principal","En el valor devuelto directamente por worker.postMessage(7)","En un elemento del DOM actualizado por el worker","El resultado regresa como otro mensaje. El manejador del hilo principal lo lee en e.data."],"code":"// worker.js\nself.onmessage = e => self.postMessage(e.data * 2);"},{"id":18,"block":"III","question":"¿Qué busca la sincronización web cuando varios usuarios trabajan con los mismos datos?","pages":"2","term":"Sincronización web","a":["Mantener la información **actualizada y consistente** entre usuarios, dispositivos o sistemas.","Esto facilita el trabajo colaborativo y ayuda a prevenir conflictos entre cambios."],"hint":"Imagina abrir un documento desde el celular después de editarlo en la laptop.","quiz":["Cambias una cita en tu teléfono y luego aparece la nueva hora en el calendario de tu computadora. ¿Qué proceso explica la coincidencia?","Sincronización de datos","Autenticación del usuario","Paralelización de pruebas","La misma información se mantiene actualizada entre dispositivos."]},{"id":19,"block":"III","question":"¿Cuándo conviene sincronizar en tiempo real y cuándo hacerlo de forma periódica?","pages":"3","term":"Sincronización en tiempo real y periódica","a":["En **tiempo real**, los cambios llegan con baja latencia. Es útil si deben aparecer casi de inmediato.","La sincronización **periódica** consulta a intervalos programados. Puede ahorrar recursos si se tolera cierta demora."],"hint":"Compara un chat en vivo con un informe que se actualiza cada hora.","quiz":["Una aplicación consulta las existencias cada cinco minutos, incluso cuando nadie las modifica. ¿Qué tipo de sincronización realiza?","Periódica","Inmediata ante cada cambio","Manual al abrir la pantalla","El inicio de cada consulta depende de un intervalo programado."]},{"id":20,"block":"III","question":"¿Qué distingue a WebSockets de Server-Sent Events (SSE) en la dirección de los mensajes?","pages":"3–4","term":"WebSockets y SSE","a":["**WebSockets** mantiene una conexión bidireccional. Cliente y servidor pueden enviar mensajes por el mismo canal.","Con **SSE**, las actualizaciones fluyen del servidor al cliente."],"hint":"Piensa en un diálogo frente a una transmisión de avisos.","quiz":["En una sala de chat, cada navegador debe enviar y recibir mensajes por la misma conexión persistente. ¿Qué tecnología encaja?","WebSockets","Server-Sent Events","Consultas HTTP periódicas","El chat requiere un canal permanente en ambos sentidos. SSE transmite del servidor al cliente."]},{"id":21,"block":"III","question":"¿Cómo se complementan AJAX y una API REST al actualizar una parte de una página?","pages":"4","term":"AJAX y APIs REST","a":["**AJAX** permite actualizar contenido sin recargar la página completa.","Una **API REST** permite consultar o modificar recursos mediante solicitudes HTTP. AJAX puede hacer esas solicitudes."],"hint":"Distingue la técnica usada en la página de la interfaz que expone el servidor.","quiz":["Al pulsar «Actualizar», el navegador hace una solicitud HTTP y sustituye solo la tabla de precios. ¿Cómo se llama la técnica de actualización parcial?","AJAX","Recarga completa del documento","Control de versiones","AJAX permite obtener datos y modificar una parte de la página conservando el resto."]},{"id":22,"block":"III","question":"¿Cómo distingues un conflicto de datos de un problema de latencia?","pages":"5","term":"Conflicto de datos y latencia","a":["Un **conflicto de datos** aparece cuando dos usuarios modifican el mismo registro y sus cambios compiten.","La **latencia** es la demora en transmitir la información."],"hint":"Pregunta si compiten dos valores distintos o si un único valor tarda en llegar.","quiz":["Dos operadores editan a la vez la dirección de un pedido y guardan direcciones diferentes. ¿Qué problema hay que resolver?","Conflicto de datos","Latencia de la red","Pérdida de conexión","Hay dos modificaciones incompatibles para el mismo registro."]},{"id":23,"block":"III","question":"¿Qué riesgos plantean una desconexión y el aumento de usuarios conectados?","pages":"5","term":"Desconexión y escalabilidad","a":["Una **pérdida de conexión** puede dejar datos desactualizados o inconsistentes.","La **escalabilidad** se vuelve un reto porque aumenta la complejidad de mantener sincronizados a muchos usuarios."],"hint":"Un problema afecta la continuidad de la comunicación y el otro depende de cuántos participan.","quiz":["El sistema mantiene al día a 20 usuarios, pero le cuesta repartir los cambios entre 50 000 conexiones activas. ¿Qué aspecto se pone a prueba?","Escalabilidad","Control de versiones","Autenticación biométrica","La dificultad aparece al crecer el número de participantes que deben mantenerse sincronizados."]},{"id":24,"block":"III","question":"¿Qué diferencia hay entre bloquear un recurso y conservar versiones de su contenido?","pages":"6","term":"Bloqueo y control de versiones","a":["El **bloqueo** o locking permite que solo un usuario modifique el recurso a la vez.","El **control de versiones** guarda distintos estados del contenido para poder consultarlos."],"hint":"Una estrategia restringe quién edita y la otra conserva el historial.","quiz":["Mientras Ana edita una ficha, los demás usuarios solo pueden leerla. Al terminar Ana, otra persona puede editar. ¿Qué estrategia se aplica?","Bloqueo de recursos","Fusión de cambios","Última actualización válida","Se limita la edición a una persona por vez para prevenir cambios simultáneos."]},{"id":25,"block":"III","question":"¿Qué hacen la última actualización válida y la fusión de cambios ante dos ediciones?","pages":"6","term":"Última actualización y fusión","a":["La estrategia de **última actualización válida** conserva el cambio válido más reciente.","La **fusión de cambios** combina modificaciones compatibles, como dos ediciones en secciones distintas."],"hint":"¿Se elige una sola edición o se integran las dos?","quiz":["Una usuaria corrige el título y otra edita la conclusión. El documento final incorpora ambos cambios. ¿Qué estrategia explica el resultado?","Fusión de cambios","Conservar únicamente la última edición","Bloquear toda edición simultánea","Las modificaciones afectan partes distintas y se pueden combinar."]},{"id":26,"block":"IV","question":"¿Qué significa ejecutar pruebas en paralelo y qué gana el equipo?","pages":"2","term":"Pruebas en paralelo","a":["Consiste en ejecutar **varios casos simultáneamente** con distintos recursos de hardware o software.","Puede reducir el **tiempo total**, acelerar la retroalimentación y permitir que se cubran más casos en el mismo plazo."],"hint":"Piensa en cuánto tarda el conjunto completo, aunque cada prueba individual dure lo mismo.","quiz":["Tres pruebas independientes duran dos minutos cada una. Si se inician juntas, cada una con su propio recurso y sin sobrecostes, ¿cuánto tarda el conjunto?","2 minutos","6 minutos","1 minuto","Las tres terminan al cabo de dos minutos. En serie, sus duraciones sumarían seis."]},{"id":27,"block":"IV","question":"¿Qué evidencia permite afirmar que dos pruebas se ejecutaron en paralelo?","pages":"3","term":"Concurrencia en pruebas","a":["Debe haber **ejecución simultánea** en recursos distintos.","La **concurrencia** también permite que ambas progresen por turnos en un solo núcleo y mejora el aprovechamiento de los recursos."],"hint":"Observa qué estaba ejecutando cada recurso en un mismo instante.","quiz":["Un registro muestra que dos núcleos distintos ejecutaban instrucciones de pruebas diferentes en el mismo instante. ¿Qué propiedad específica demuestra?","Paralelismo efectivo","Intercalación en un solo núcleo","Ejecución estrictamente secuencial","La actividad simultánea en dos núcleos confirma que las pruebas se ejecutaron en paralelo."]},{"id":28,"block":"IV","question":"¿Qué unidad de trabajo se reparte al paralelizar por casos de prueba?","pages":"4","term":"Paralelización por casos","a":["Se asigna **cada caso individual** de forma independiente. Dos pruebas de una misma clase pueden ejecutarse a la vez."],"hint":"Busca la unidad más pequeña entre caso, clase y suite.","quiz":["Dentro de una misma clase, el ejecutor asigna probarAlta() y probarBaja() como trabajos independientes. ¿Qué criterio de reparto usa?","Por casos de prueba","Por clases completas","Por suites completas","El ejecutor distribuye métodos individuales aunque pertenezcan a una misma clase."]},{"id":29,"block":"IV","question":"¿Cómo cambia la unidad de reparto entre la paralelización por clases y por suites?","pages":"4","term":"Paralelización por clases y por suites","a":["Por **clases**, se agrupan las pruebas de una clase o módulo y se reparten esos grupos.","Por **suites**, se ejecutan simultáneamente conjuntos completos de pruebas, como la suite web y la de API."],"hint":"Identifica qué conjunto se entrega entero a cada ejecutor.","quiz":["El ejecutor conserva juntos todos los métodos de UsuariosTest y asigna en paralelo la clase completa PedidosTest a otro recurso. ¿Qué unidad distribuye?","Clases","Casos individuales de la misma clase","Suites que agrupan varias clases","El grupo que se reparte es cada clase con todos sus métodos de prueba."]},{"id":30,"block":"IV","question":"¿Qué distingue la paralelización distribuida de las clasificaciones por casos, clases o suites?","pages":"4","term":"Paralelización distribuida","a":["La **paralelización distribuida** reparte la ejecución entre varias máquinas o contenedores.","Describe dónde se ejecutan las pruebas. Casos, clases y suites indican cómo se agrupan."],"hint":"Pregunta en cuántas máquinas o contenedores se ejecuta el trabajo.","quiz":["El equipo divide una campaña de pruebas entre cuatro contenedores que trabajan al mismo tiempo. ¿Qué describe la infraestructura de ejecución?","Paralelización distribuida","Ejecución secuencial en una máquina","Intercalación dentro de un único proceso","El trabajo se distribuye entre varios entornos de ejecución."]},{"id":31,"block":"IV","question":"¿Qué herramientas de la presentación sirven para pruebas y cuáles para integrarlas en CI/CD?","pages":"5","term":"Herramientas de pruebas y CI/CD","a":["Para **pruebas**, se mencionan JUnit 5, TestNG, PyTest, Selenium Grid, Playwright y Cypress.","Para la integración en **CI/CD**, se citan Jenkins, GitHub Actions y GitLab CI/CD."],"hint":"Distingue la herramienta que ejecuta las pruebas de la que organiza el flujo de integración.","quiz":["Un equipo usa Playwright y debe elegir una herramienta de la lista de integración continua de la presentación. ¿Cuál corresponde?","GitHub Actions","JUnit 5","TestNG","GitHub Actions integra el flujo de CI/CD. JUnit 5 y TestNG pertenecen al grupo de herramientas de pruebas."]},{"id":32,"block":"IV","question":"¿Por qué interesa ejecutar varias validaciones en paralelo antes de desplegar?","pages":"6","term":"Retroalimentación en CI/CD","a":["En **CI/CD**, distintos aspectos del sistema pueden validarse al mismo tiempo.","Esto acelera la **detección de errores** antes del despliegue y puede acortar el tiempo de entrega."],"hint":"Piensa en cuánto espera el equipo para saber si un cambio falló.","quiz":["El flujo de integración comprueba la API y la interfaz a la vez tras cada cambio. ¿Qué beneficio se busca antes del despliegue?","Detectar antes los fallos de ambas áreas","Garantizar que cada caso individual tarde menos","Eliminar la necesidad de comprobar los resultados","La validación simultánea acorta la espera para obtener resultados del conjunto de pruebas."]},{"id":33,"block":"V","question":"¿Qué permite que una aplicación envíe trabajo y otra lo procese más tarde?","pages":"2","term":"Cola de mensajes","a":["Una **cola de mensajes** almacena cada mensaje temporalmente hasta que un consumidor lo procesa.","La comunicación es **asíncrona**. El emisor puede continuar mientras el consumidor trabaja a su ritmo."],"hint":"Piensa en dónde espera una tarea antes de que alguien la atienda.","quiz":["Una tienda confirma la compra y deja pendiente el envío del correo. ¿Qué mecanismo puede guardar la tarea hasta que el servicio de correo esté disponible?","Una cola de mensajes","Una llamada síncrona que espera el envío","Un límite de solicitudes por cliente","La cola conserva la tarea y permite que el proceso de compra continúe."]},{"id":34,"block":"V","question":"¿Qué función cumple cada participante en un sistema de mensajería?","pages":"3","term":"Productor, broker y consumidor","a":["El **productor** (publisher) envía el mensaje. El **broker** lo recibe, lo almacena y lo dirige a la cola correspondiente.","El **consumidor** (subscriber) lee el mensaje y ejecuta el trabajo."],"hint":"Sigue un mensaje desde quien lo crea hasta quien hace el trabajo.","quiz":["Ventas publica un pedido y facturación genera el comprobante. ¿Qué componente recibe el mensaje y decide a qué cola dirigirlo?","Broker","Productor","Consumidor","Ventas produce el mensaje, el broker lo enruta y facturación lo consume."]},{"id":35,"block":"V","question":"En el ciclo de la diapositiva, ¿cuándo se elimina un mensaje de la cola?","pages":"4","term":"Ciclo del mensaje y ACK","a":["El productor genera el mensaje y la cola lo almacena. El consumidor lo solicita y lo **procesa**.","Después envía una **confirmación (ACK)** y la cola elimina el mensaje."],"hint":"Distingue el momento de leer el mensaje del momento de darlo por atendido.","quiz":["El consumidor terminó de generar una factura. ¿Qué señal espera la cola para retirar ese mensaje en el ciclo estudiado?","El ACK del consumidor","La solicitud de lectura inicial","La publicación del siguiente pedido","El ACK confirma que el consumidor atendió el mensaje y permite retirarlo de la cola."]},{"id":36,"block":"V","question":"¿Cómo ayuda una cola a absorber un pico de trabajo?","pages":"2–5","term":"Desacoplamiento y escalabilidad horizontal","a":["El **desacoplamiento** permite acumular tareas aunque el productor las genere más rápido de lo que se procesan.","Agregar consumidores para repartir la carga es **escalabilidad horizontal**."],"hint":"Imagina que se acumulan pedidos y puedes sumar más personas que los atiendan.","quiz":["En una campaña, tres instancias adicionales empiezan a consumir trabajos de la misma cola. ¿Qué estrategia se aplicó?","Escalado horizontal","Escalado vertical","Control de versiones","Se añadieron instancias para repartir el trabajo. El escalado vertical aumentaría los recursos de una instancia."]},{"id":37,"block":"V","question":"¿Qué dificultades puede introducir la mensajería asíncrona?","pages":"5","term":"Consistencia eventual y duplicados","a":["Con **consistencia eventual**, dos servicios pueden mostrar estados distintos hasta que se procesen los cambios.","También pueden llegar **mensajes duplicados**. Seguir y depurar el flujo entre servicios exige monitoreo."],"hint":"Piensa en un estado que tarda en actualizarse y en una tarea que llega dos veces.","quiz":["Ventas ya muestra el pedido. Almacén lo muestra unos segundos después, al consumir el evento. ¿Qué concepto describe ese intervalo?","Consistencia eventual","Duplicación de mensajes","Enrutamiento por prioridad","Los servicios reflejan el mismo cambio en momentos distintos y terminan coincidiendo."]},{"id":38,"block":"V","question":"¿Qué puede fallar si guardar un pedido y publicar su evento son operaciones independientes?","pages":"6","term":"Problema de doble escritura","a":["Puede quedar un **pedido sin evento** si falla la publicación tras guardar el pedido.","También puede circular un **evento sin pedido** si el mensaje se publica y la transacción de la base de datos falla."],"hint":"Considera qué sucede si solo una de las dos operaciones tiene éxito.","quiz":["El almacén recibe un evento de compra, pero la transacción que creaba la compra se revirtió. ¿Qué ocurrió?","Se publicó un evento sin un pedido confirmado","Se guardó un pedido sin publicar el evento","El consumidor recibió dos veces el mismo pedido","La publicación tuvo éxito y la transacción falló. El almacén recibió información que la base de datos no respalda."]},{"id":39,"block":"V","question":"¿Qué herramienta destaca por sus exchanges, colas de prioridad y DLQ?","pages":"7","term":"RabbitMQ","a":["**RabbitMQ** es un broker que usa **exchanges** para dirigir mensajes a colas según reglas de enrutamiento.","Permite priorizar mensajes y derivar los que cumplen condiciones de descarte a una **DLQ** (cola de mensajes muertos)."],"hint":"Busca el broker tradicional que destaca por sus rutas de entrega.","quiz":["Un sistema necesita exchanges que distribuyan pedidos por región y colas para priorizar envíos urgentes. ¿Qué herramienta de la presentación encaja mejor?","RabbitMQ","Apache Kafka","Amazon SQS","Los exchanges y las colas de prioridad son las pistas que distinguen a RabbitMQ en la comparación."]},{"id":40,"block":"V","question":"¿Qué herramienta elegirías para procesar un gran volumen de eventos y volver a leer su historial?","pages":"7","term":"Apache Kafka","a":["**Apache Kafka** funciona como un registro distribuido de eventos de alto rendimiento.","Permite el **replay**, que consiste en volver a procesar eventos conservados en el historial."],"hint":"El requisito decisivo es reconstruir cálculos pasados a partir de eventos conservados.","quiz":["Tras corregir una fórmula, un equipo quiere recalcular métricas leyendo otra vez millones de eventos históricos. ¿Qué opción responde mejor a ese requisito?","Apache Kafka y su registro distribuido","Una cola que borra cada mensaje tras el ACK","Una cola de prioridad para mensajes urgentes","El registro de Kafka permite releer eventos retenidos y reconstruir las métricas."]},{"id":41,"block":"V","question":"¿Qué ventaja comparten Amazon SQS, Azure Service Bus y Google Pub/Sub?","pages":"7","term":"Mensajería gestionada","a":["Son servicios de **mensajería gestionada en la nube**. El proveedor asume buena parte de la operación de la infraestructura.","Esto reduce la **carga operativa** del equipo y facilita el escalado."],"hint":"Pregúntate quién administra la infraestructura.","quiz":["Un equipo pequeño quiere delegar al proveedor la operación del sistema de mensajería. ¿Qué alternativa cumple ese objetivo?","Usar Amazon SQS","Administrar RabbitMQ en servidores propios","Mantener un clúster propio de Kafka","Amazon SQS es un servicio gestionado. En las otras opciones, el equipo opera sus propios servidores."]},{"id":42,"block":"V","question":"¿Qué requisitos compararías antes de elegir una herramienta de mensajería?","pages":"7","term":"Criterios de selección de mensajería","a":["Compara la **latencia y el volumen**, la necesidad de **releer eventos** y los requisitos de orden estricto.","Considera también la **capacidad operativa** del equipo para mantener la solución."],"hint":"Piensa en la rapidez, la cantidad, el historial, la secuencia y el mantenimiento.","quiz":["En una cuenta, un retiro debe procesarse después del depósito que lo financia. ¿Qué requisito debes revisar de forma específica?","La garantía de orden de los eventos de esa cuenta","El volumen total de eventos por minuto","La capacidad de releer el historial","La restricción se refiere a la secuencia de aplicación de los cambios."]},{"id":43,"block":"V","question":"¿Cómo aborda Transactional Outbox el riesgo de guardar un pedido y perder su evento?","pages":"6–8","term":"Transactional Outbox","a":["El servicio guarda el pedido y un registro del evento pendiente en la **misma transacción** de la base de datos.","Después, un **publicador** lee la tabla de salida y envía los eventos confirmados al broker. El consumidor debe tolerar posibles duplicados."],"hint":"Piensa en qué dos registros se deben confirmar juntos antes de contactar al broker.","quiz":["Un servicio guarda el pedido y el evento pendiente en una sola transacción. Otro proceso publica el evento más tarde. ¿Qué patrón reconoces?","Transactional Outbox","Cola de prioridad","Balanceo de carga","La transacción vincula el pedido con la intención de publicar su evento. Un proceso separado se encarga del envío."],"source":["Ampliación · AWS","https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"]},{"id":44,"block":"VI","question":"Si ya iniciaste sesión, ¿por qué el sistema aún puede impedirte editar un registro?","pages":"2–3","term":"Autenticación y autorización","a":["La **autenticación** verifica quién eres. La **autorización** determina qué acciones puedes realizar.","Una identidad confirmada puede tener permiso de lectura y carecer de permiso de edición."],"hint":"Separa identidad y permisos.","quiz":["Una persona entra correctamente al sistema, pero su rol le impide borrar un pedido. ¿Qué control tomó esa decisión?","Autorización","Autenticación","Identificación biométrica","El sistema ya conoce la identidad y ahora evalúa el permiso para borrar."]},{"id":45,"block":"VI","question":"¿Qué distingue iniciar sesión con un proveedor externo de usar una contraseña local?","pages":"4","term":"Métodos de autenticación","a":["Con una **contraseña local**, la aplicación verifica las credenciales de su propia cuenta.","Con **inicio de sesión con terceros**, un proveedor como Google, Microsoft o GitHub acredita la identidad."],"hint":"Identifica quién comprueba las credenciales.","quiz":["Una aplicación ofrece «Continuar con GitHub» y recibe la identidad confirmada por el proveedor. ¿Qué método ilustra?","Inicio de sesión con terceros","Comparación biométrica local","Autorización por rol","La verificación de identidad se apoya en un proveedor externo."]},{"id":46,"block":"VI","question":"¿Cómo se relacionan la autenticación multifactor y la de dos factores?","pages":"4, 8","term":"MFA y 2FA","a":["**MFA** combina dos o más tipos de factores. **2FA** emplea exactamente dos.","Ejemplo de 2FA: una contraseña que conoces y un **código de un solo uso** generado en un dispositivo que posees."],"hint":"Cuenta tipos de evidencia, no pantallas de inicio de sesión.","quiz":["¿Qué opción combina dos factores de autenticación de distinto tipo?","Contraseña y código de una app autenticadora en tu teléfono","Contraseña y otro PIN memorizado","Dos preguntas de seguridad","La primera opción combina conocimiento y posesión. Las demás solo usan conocimiento."]},{"id":47,"block":"VI","question":"¿Qué es un JWT y qué significa que contiene claims?","pages":"5","term":"JWT y claims","a":["Un **JSON Web Token** es un formato compacto para transmitir declaraciones entre partes, definido en el **RFC 7519**.","Los **claims** son datos como el identificador del usuario, su rol o la fecha de expiración."],"hint":"Piensa en afirmaciones que un emisor comunica acerca de una identidad.","quiz":["En un token aparece un dato que expresa el rol del usuario. ¿Cómo se llama esa declaración?","Claim","Algoritmo de firma","Segundo factor","Un claim expresa un dato sobre una entidad o sobre el propio token."],"source":["Referencia · RFC 7519","https://www.rfc-editor.org/rfc/rfc7519"]},{"id":48,"block":"VI","question":"¿Qué contiene cada parte de un JWT firmado como el de clase?","pages":"5–6","term":"Partes de un JWT firmado","a":["El **header** indica el algoritmo, por ejemplo HS256, y puede indicar el tipo de token.","El **payload** contiene las declaraciones. La **signature** permite comprobar la integridad del encabezado y el contenido con la clave adecuada."],"hint":"Algoritmo, datos y verificación cumplen tres funciones distintas.","quiz":["Quieres ubicar el algoritmo HS256 en un JWT firmado. ¿En qué parte se declara?","Header","Payload","Signature","El encabezado contiene los metadatos del algoritmo usado para firmar."]},{"id":49,"block":"VI","question":"Si puedes leer el contenido de un JWT firmado, ¿qué protege la firma?","pages":"6–7","term":"Firma e integridad","a":["La **firma** permite comprobar la **integridad** de los datos y su autenticidad con la clave correspondiente.","El contenido de un JWT solo firmado puede leerse. La **confidencialidad** requiere cifrado."],"hint":"Leer un dato y comprobar que nadie lo alteró son operaciones diferentes.","quiz":["Una aplicación necesita comprobar si los datos de un JWT firmado cambiaron después de su emisión. ¿Qué debe verificar?","La firma con la clave correspondiente","El número de caracteres del usuario","El formato visual del JSON","La verificación de la firma permite detectar alteraciones de los datos firmados."],"source":["Referencia · RFC 7519","https://www.rfc-editor.org/rfc/rfc7519"]},{"id":50,"block":"VI","question":"¿Qué ocurre entre el inicio de sesión y la entrega de un recurso protegido con JWT?","pages":"7","term":"Ciclo de vida de un JWT","a":["El servidor comprueba las credenciales de **POST /login**, genera el JWT y lo devuelve al cliente.","El cliente lo envía en **Authorization: Bearer**. El servidor valida el token y comprueba los **permisos** antes de entregar el recurso."],"hint":"Ordena emisión, presentación del token y validación.","quiz":["En el flujo de la diapositiva, el cliente ya recibió su JWT. ¿Dónde lo presenta al solicitar el recurso protegido?","En el encabezado Authorization con el esquema Bearer","En el campo de algoritmo del header del JWT","En el nombre de la ruta de inicio de sesión","El encabezado HTTP Authorization transporta el token. El header interno del JWT contiene metadatos."],"code":"Authorization: Bearer \u003ctoken>"},{"id":51,"block":"VI","question":"¿Qué es un OTP y qué función cumple en un acceso de dos factores?","pages":"4, 8","term":"Código OTP","a":["Un **OTP** es una contraseña o código de **un solo uso**.","Tras la contraseña habitual, un código de una aplicación autenticadora sirve como evidencia de posesión del dispositivo."],"hint":"Recuerda qué significa la O de One-Time Password.","quiz":["Al iniciar sesión, el sistema pide un código que solo se puede usar una vez. ¿Qué término identifica ese código?","OTP","JWT","ACK","OTP designa una contraseña de un solo uso. 2FA designa el proceso de autenticación con dos factores."]},{"id":52,"block":"VI","question":"¿Cómo se transforma una huella o un rostro en información que el sistema puede comparar?","pages":"9–10","term":"Plantilla biométrica","a":["Un sensor capta la muestra. La **extracción de características** identifica rasgos distintivos y los convierte en una **plantilla matemática**.","En el reconocimiento facial se detecta y prepara el rostro antes de extraer los rasgos."],"hint":"Piensa en el paso que produce valores numéricos a partir de una imagen.","quiz":["Un sistema convierte los rasgos de un rostro en un vector numérico. ¿Qué etapa acaba de realizar?","Extracción de características","Decisión por umbral","Autorización de permisos","La extracción representa los rasgos como datos que se pueden comparar con una plantilla."]},{"id":53,"block":"VI","question":"¿Cómo decide el sistema si una muestra biométrica coincide con la registrada?","pages":"9–10","term":"Umbral biométrico","a":["La **comparación** de la nueva muestra con la plantilla guardada produce una **puntuación de similitud**.","En el modelo de clase se acepta la coincidencia si la puntuación iguala o supera el **umbral** establecido."],"hint":"Piensa qué pasa exactamente en el límite de aceptación.","quiz":["El umbral de similitud es 0,90. La muestra obtiene 0,90. Con la regla de la diapositiva, ¿qué decisión corresponde?","Aceptar la coincidencia","Rechazarla porque exige superar 0,90","Crear otra plantilla en lugar de comparar","La condición es mayor o igual. Una puntuación idéntica al umbral cumple la regla."]},{"id":54,"block":"VII","question":"¿Qué problemas aparecen cuando el cliente llama directamente a muchos microservicios?","pages":"2","term":"Acceso directo a microservicios","a":["Varias llamadas de red pueden elevar la **latencia**. Conocer las rutas internas crea **acoplamiento fuerte**.","Además, algunos **protocolos internos** pueden ser incompatibles con el cliente web."],"hint":"Piensa en cuántas llamadas hace el cliente y cuánto sabe de la red interna.","quiz":["Cada cambio en las direcciones internas de los servicios obliga a actualizar la aplicación móvil. ¿Qué problema revela?","Acoplamiento fuerte","Exceso de campos en la respuesta","Límite de solicitudes por cliente","El móvil depende directamente de detalles internos que pueden cambiar."]},{"id":55,"block":"VII","question":"¿Qué componente recibe las peticiones externas y las dirige al microservicio adecuado?","pages":"3–4","term":"API Gateway","a":["El **API Gateway** es un punto único de entrada que actúa como **proxy inverso**.","Recibe las solicitudes de los clientes y las enruta a servicios internos como usuarios, pedidos o pagos."],"hint":"El cliente conoce una sola entrada para llegar a varios servicios.","quiz":["Web y móvil llaman al mismo punto de entrada. Este dirige /pedidos a un servicio y /pagos a otro. ¿Qué componente es?","API Gateway","BFF exclusivo de la app móvil","Broker de mensajes","La entrada compartida y el enrutamiento de solicitudes identifican al Gateway."]},{"id":56,"block":"VII","question":"¿Cómo distingues la validación de identidad del control de tráfico en un Gateway?","pages":"4","term":"Seguridad centralizada y rate limiting","a":["La **seguridad centralizada** incluye validar tokens JWT y certificados.","El **rate limiting** controla cuántas solicitudes puede realizar un cliente en un intervalo."],"hint":"Una comprobación revisa credenciales y la otra cuenta peticiones.","quiz":["Una app presenta un token válido, pero supera las 100 peticiones permitidas por minuto. ¿Qué control la limita?","Rate limiting","Validación de firma del JWT","Traducción de protocolos","La regla que se activó es una cuota de solicitudes por unidad de tiempo."]},{"id":57,"block":"VII","question":"¿Qué función del Gateway permite que un cliente use REST y un servicio interno use gRPC?","pages":"4","term":"Traducción de protocolos","a":["La **traducción de protocolos** adapta una petición externa a la forma de comunicación del servicio interno.","El **enrutamiento** elige el servicio de destino."],"hint":"Distingue elegir un destino de cambiar la forma en que se comunica la petición.","quiz":["El navegador envía una petición REST. El Gateway la convierte en una llamada gRPC antes de enviarla al servicio. ¿Qué hizo al convertirla?","Traducción de protocolos","Enrutamiento dinámico","Control de cuotas","El Gateway cambió el mecanismo de comunicación que usa la llamada."]},{"id":58,"block":"VII","question":"¿Cómo reconoces el over-fetching en una aplicación móvil?","pages":"5","term":"Over-fetching","a":["Hay **over-fetching** cuando una respuesta trae **más datos de los necesarios** para mostrar una pantalla.","Por ejemplo, el móvil descarga una ficha completa para mostrar solo un nombre."],"hint":"Compara los datos descargados con los que aparecen en la pantalla.","quiz":["Una sola petición devuelve 60 campos de producto. La app utiliza únicamente el nombre y el precio. ¿Qué problema aparece?","Over-fetching","Exceso de llamadas para reunir los datos","Incompatibilidad de protocolos","La respuesta contiene 58 campos que la pantalla no utiliza."]},{"id":59,"block":"VII","question":"¿Qué riesgo surge si el Gateway concentra la lógica particular de web, móvil y otros clientes?","pages":"5","term":"Monolito de borde","a":["Puede convertirse en un **monolito de borde** que mezcla adaptaciones de distintos clientes en un mismo componente.","Aparece **fricción entre equipos** cuando un cambio web bloquea un despliegue móvil."],"hint":"Observa qué ocurre cuando todas las interfaces comparten un solo lugar para sus cambios.","quiz":["El equipo móvil debe esperar el despliegue web porque ambas adaptaciones viven en un Gateway cada vez más complejo. ¿Qué problema de diseño reconoces?","Monolito de borde","Over-fetching","Consistencia eventual","Las necesidades de varios clientes quedaron concentradas en el mismo nodo y sus despliegues se interfieren."]},{"id":60,"block":"VII","question":"¿Qué significa BFF y qué determina el formato de su respuesta?","pages":"6–7","term":"Backend for Frontend (BFF)","a":["**Backend for Frontend** es el patrón propuesto por Sam Newman que dedica un backend a un tipo de interfaz.","Las necesidades del **cliente específico** determinan qué datos se reúnen y cómo se presentan."],"hint":"Imagina un backend para la web y otro para la experiencia móvil.","quiz":["Una capa exclusiva para el móvil reúne datos de pedidos y pagos y devuelve un resumen adaptado a su pantalla. ¿Qué patrón aplica?","Backend for Frontend","API Gateway compartido por todos los clientes","Transactional Outbox","El backend está dedicado a una interfaz y adapta los datos a esa experiencia."]},{"id":61,"block":"VII","question":"¿Cómo se distinguen el Gateway y el BFF por su alcance y por el equipo que los mantiene?","pages":"8","term":"API Gateway frente a BFF","a":["El **Gateway** atiende a todos los clientes. El equipo de plataforma suele gestionar seguridad, rutas y cuotas.","El **BFF** atiende una interfaz. El equipo de producto o frontend suele gestionar la agregación y el formato de sus datos."],"hint":"Separa las políticas comunes de las necesidades de una pantalla.","quiz":["Plataforma ajusta la cuota global y el equipo móvil cambia el formato de su pantalla de inicio. ¿Dónde corresponde hacer cada cambio?","Cuota en Gateway y formato en BFF móvil","Cuota en BFF móvil y formato en Gateway","Cuota y formato en el servicio de pagos","El Gateway aplica políticas compartidas y el BFF adapta los datos para su cliente."]},{"id":62,"block":"VII","question":"¿Qué recorrido sigue una solicitud móvil cuando se combinan Gateway y BFF?","pages":"9","term":"Arquitectura combinada","a":["App móvil → **API Gateway** → **BFF móvil** → **microservicios**.","El Gateway protege la entrada, el BFF adapta la experiencia y los microservicios ejecutan la lógica de negocio."],"hint":"Ordena las tareas de proteger la entrada, adaptar al cliente y aplicar las reglas del dominio.","quiz":["La solicitud móvil ya pasó la autenticación y el control de cuotas en el Gateway. ¿Qué capa coordina ahora los datos para esa pantalla?","BFF móvil","BFF web","Otro Gateway de autenticación","En la arquitectura combinada, el Gateway deriva la petición al BFF de la interfaz correspondiente."]},{"id":63,"block":"VII","question":"¿Qué justifica crear BFF separados para dos interfaces?","pages":"7–10","term":"Cuándo crear un BFF","a":["Conviene separarlos cuando las interfaces tienen **necesidades divergentes** de datos o presentación.","Con un solo cliente y sin necesidades diferenciadas, añadir esa capa puede ser **sobreingeniería**."],"hint":"Compara las necesidades reales de las interfaces antes de contar servicios.","quiz":["Una aplicación tiene un solo cliente web que ya recibe exactamente los datos que necesita. ¿Qué riesgo tendría añadir un BFF sin una necesidad concreta?","Sobreingeniería","Pérdida de mensajes por falta de ACK","Duplicación obligatoria de todos los datos","La capa adicional aumenta la complejidad sin resolver una diferencia entre experiencias."]},{"id":64,"block":"VII","question":"¿Qué debe hacer un BFF delgado y dónde van las reglas de negocio?","pages":"9–10","term":"BFF como capa delgada","a":["El BFF se ocupa de **agregar y transformar datos**. Las reglas de negocio pertenecen a los **microservicios** y la autenticación centralizada al Gateway.","La presentación propone definir contratos claros con **OpenAPI o GraphQL**."],"hint":"Distingue presentar un precio de decidir qué descuento corresponde.","quiz":["Una regla calcula el descuento válido para todas las compras, tanto web como móviles. ¿Dónde debería implementarse según la arquitectura estudiada?","En el microservicio de negocio correspondiente","Por separado en cada BFF","En el Gateway junto al control de cuotas","Calcular un descuento es una regla del dominio. El BFF puede adaptar cómo se presenta el precio calculado."]}]}</script>
   <script>
     "use strict";
-    const deck = JSON.parse(document.getElementById("deck-data").textContent);
-    const topics = [
-      ["all", "Todos los bloques"],
-      ["I", "Fundamentos y enfoques"],
-      ["II", "Problema de investigación"],
-      ["III", "Objetivos e hipótesis"],
-      ["IV", "Información científica"],
-      ["V", "Antecedentes y marco teórico"],
-      ["VI", "Variables y matrices"],
-      ["VII", "Tipos y diseños"],
-      ["VIII", "Población y muestra"],
-      ["IX", "Técnicas e instrumentos"],
-      ["X", "Análisis, ética y comunicación"]
-    ];
 
-    const emphasis = {
-      1: ["la naturaleza, el origen, los fundamentos, la validez y los límites del conocimiento", "evidencias", "diseño metodológico"],
-      2: ["Positivismo", "Interpretativismo", "hechos observables", "significados", "cuantitativa", "cualitativa"],
-      3: ["deductivo", "inductivo", "principios generales", "conclusiones particulares", "observaciones particulares", "explicaciones generales"],
-      4: ["naturaleza del problema", "cuantitativo", "cualitativo", "mixto", "medir, comparar o establecer relaciones", "comprender experiencias, significados o procesos"],
-      6: ["situación problemática", "tema", "problema científico", "interrogante delimitada"],
-      7: ["insuficiencia, contradicción o aspecto no resuelto", "revisión crítica de la literatura", "evidencias bibliográficas"],
-      8: ["contextualización del fenómeno", "evidencias de su existencia", "vacíos de conocimiento", "delimitación del estudio", "fuentes confiables y verificables"],
-      10: ["claro, preciso, delimitado, relevante, viable", "susceptible de investigación", "sustentado en evidencias", "principios éticos"],
-      11: ["objetivo general", "problema general", "objetivos específicos", "problemas específicos"],
-      12: ["influencia", "asociaciones", "causalidad", "Determinar la relación"],
-      14: ["hipótesis de investigación", "hipótesis nula", "hipótesis alterna", "H₀", "H₁"],
-      15: ["contrastar proposiciones", "exploratorios", "descriptivos", "hipótesis estadísticas previas", "preguntas orientadoras"],
-      16: ["fuente primaria", "fuente secundaria", "fuente terciaria", "información original", "analiza, interpreta o sintetiza", "organiza o compila"],
-      17: ["Scopus y Web of Science", "indexación bibliográfica", "SciELO", "acceso abierto", "Google Académico", "buscador especializado"],
-      18: ["AND", "OR", "NOT", "ambos términos", "uno o ambos términos", "excluye"],
-      19: ["posición relativa", "categoría temática", "25 % superior", "calidad metodológica"],
-      22: ["revisión narrativa", "revisión sistemática", "flexibles", "procedimientos explícitos", "reducir sesgos"],
-      23: ["guía para comunicar", "identificación, selección, evaluación e inclusión", "método completo de investigación"],
-      24: ["visión integrada y crítica", "coincidencias, contradicciones y limitaciones", "brecha de conocimiento"],
-      25: ["pertinente al problema", "compatible con el enfoque metodológico", "conceptualmente coherente", "literatura científica"],
-      26: ["factor explicativo, predictor o manipulado", "resultado", "factores de confusión", "causalidad"],
-      27: ["observación o medición", "definición conceptual", "definición operacional", "indicadores", "evidencia empírica"],
-      30: ["matriz de consistencia", "matriz de operacionalización", "matriz de categorización", "coherencia lógica"],
-      32: ["asociación estadística", "variables de confusión", "causalidad inversa", "precedencia temporal", "control de explicaciones alternativas"],
-      33: ["experimental verdadero", "se asigna aleatoriamente", "cuasiexperimental", "preexperimental", "control limitados"],
-      34: ["transversal", "longitudinal", "un momento o periodo determinado", "diferentes momentos"],
-      36: ["universo", "población", "muestra", "conjunto total", "puede acceder", "subconjunto"],
-      37: ["muestreo probabilístico", "muestreo no probabilístico", "probabilidades conocidas y no nulas", "generalización estadística"],
-      38: ["análisis estadístico previsto", "nivel de confianza", "margen de error", "tamaño del efecto", "potencia estadística"],
-      39: ["deja de aportar elementos sustancialmente nuevos", "nuevos códigos, categorías, significados o propiedades teóricas"],
-      40: ["No necesariamente", "objetivos", "especificidad del grupo", "riqueza de la información", "profundidad del análisis"],
-      41: ["técnica", "instrumento", "procedimiento", "obtener información", "registra", "secuencia de actividades"],
-      44: ["juicio de expertos", "prueba piloto", "pertinencia, claridad, relevancia y coherencia", "aplicar preliminarmente"],
-      46: ["estadística descriptiva", "estadística inferencial", "organiza, resume y presenta", "estimar parámetros", "contrastar hipótesis"],
-      48: ["codificación", "categorización", "triangulación", "etiquetar segmentos", "agrupaciones conceptuales", "contrastar distintas fuentes"],
-      49: ["resultados", "discusión", "conclusiones", "recomendaciones", "hallazgos", "implicaciones y limitaciones"]
-    };
-    // Each exercise applies the concept on the corresponding Word card to a short case.
-// The first choice in the source is correct. The UI shuffles the choices on each attempt.
-const challenges = {
-  1: ["Un equipo debate qué evidencia basta para decir que algo se conoce. ¿Qué rama de la filosofía orienta ese debate?", "Epistemología", "Ética", "Estética", "La pregunta trata sobre los fundamentos y la validez del conocimiento."],
-  2: ["Una investigadora quiere comprender qué significa el éxito para un grupo de emprendedoras. ¿Qué paradigma encaja?", "Interpretativo", "Positivista", "Ninguno de los dos", "El interés está en los significados que las personas construyen en su contexto."],
-  3: ["Tras observar veinte talleres, descubres un patrón y propones una explicación general. ¿Cómo razonaste?", "Por inducción", "Por deducción", "Por asignación aleatoria", "El recorrido va de observaciones particulares a una explicación general."],
-  4: ["Quieres medir la rotación laboral y luego integrar entrevistas para entender sus causas percibidas. ¿Qué enfoque eliges?", "Mixto", "Solo cuantitativo", "Solo cualitativo", "El diseño combina mediciones y experiencias, y las integra para responder al problema."],
-  6: ["«¿Qué relación existe entre innovación y exportaciones en las pymes de Arequipa?» ¿Qué formuló el equipo?", "Un problema científico", "Un tema general", "Una situación problemática", "Hay una interrogante delimitada que se puede investigar con evidencia."],
-  7: ["Revisas estudios sólidos sobre un fenómeno en grandes capitales. Encuentras que las zonas rurales siguen sin estudiarse. ¿Qué brecha identificaste?", "Contextual", "Metodológica", "Teórica", "El vacío se refiere al entorno geográfico en el que se ha investigado."],
-  8: ["¿Qué elemento fortalece la descripción de un problema de abandono universitario?", "Datos verificables de abandono y su contexto", "La intuición del investigador por sí sola", "La conclusión prevista antes del estudio", "Una descripción sólida documenta la existencia y el contexto del problema."],
-  10: ["Una pregunta es clara y relevante, pero exige datos a los que el equipo jamás podrá acceder. ¿Qué condición falla?", "La viabilidad", "La claridad", "La relevancia", "El estudio necesita una vía realista y ética para obtener la información."],
-  11: ["Un objetivo específico mide satisfacción, pero ninguna pregunta del estudio aborda la satisfacción. ¿Qué revisarías?", "La correspondencia entre problemas y objetivos", "El número de participantes", "El formato de las referencias", "Cada objetivo específico debe contribuir a responder una pregunta del estudio."],
-  12: ["En un estudio transversal correlacional sobre liderazgo y desempeño, ¿qué verbo o expresión elegirías para el objetivo?", "Examinar la relación", "Demostrar el efecto causal", "Probar cuál es la causa", "Ese diseño permite examinar asociaciones. Una conclusión causal exige evidencia adicional."],
-  14: ["Para contrastar si hay asociación, tomas como referencia que la correlación poblacional es cero. ¿Qué hipótesis representa esa referencia?", "La hipótesis nula", "La hipótesis alternativa", "Una conclusión ya demostrada", "La hipótesis nula sirve como referencia para el contraste estadístico."],
-  15: ["Un equipo explora por primera vez cómo vive una comunidad una mudanza colectiva. ¿Qué puede guiar las entrevistas?", "Preguntas orientadoras que se refinan", "Una hipótesis estadística obligatoria", "Un resultado que ya se da por probado", "En un estudio cualitativo exploratorio, las preguntas pueden afinarse al avanzar el trabajo."],
-  16: ["Un artículo presenta por primera vez los resultados de una encuesta que sus autores realizaron. ¿Qué fuente es?", "Primaria", "Secundaria", "Terciaria", "El artículo comunica evidencia original recogida por sus autores."],
-  17: ["Necesitas una red de colecciones de revistas científicas en acceso abierto. ¿Qué recurso corresponde?", "SciELO", "Scopus", "Google Académico", "SciELO reúne colecciones de revistas y promueve el acceso abierto."],
-  18: ["Tu búsqueda debe aceptar artículos que digan «pymes», «pequeñas empresas» o ambas expresiones. ¿Qué operador va entre ellas?", "OR", "AND", "NOT", "OR recupera documentos que contengan al menos uno de los términos."],
-  19: ["Una revista figura en Q1. ¿Qué puedes afirmar a partir de ese dato?", "Está aproximadamente en el 25 % superior de su categoría en esa clasificación", "Cada artículo tiene un diseño metodológico impecable", "Es la primera revista de todas las disciplinas", "El cuartil expresa una posición relativa dentro de una categoría, un año y un sistema."],
-  22: ["Tu equipo fija una pregunta y documenta cómo buscará, seleccionará, evaluará y sintetizará estudios. ¿Qué revisión prepara?", "Sistemática", "Narrativa de procedimiento flexible", "Una colección de resúmenes sin criterios", "Los procedimientos explícitos permiten revisar y reproducir la selección y la síntesis."],
-  23: ["Ya terminaste la revisión. Quieres informar cuántos estudios identificaste, excluiste e incluiste. ¿Qué guía consultas?", "PRISMA", "La matriz de operacionalización", "La guía de entrevista", "PRISMA orienta la comunicación transparente del proceso y los resultados de una revisión sistemática."],
-  24: ["Tienes fichas de doce artículos. ¿Qué paso las convierte en un estado del arte?", "Comparar hallazgos, desacuerdos y vacíos", "Ordenarlas por apellido y copiarlas", "Contar páginas y citas", "La síntesis crítica muestra relaciones entre estudios y ayuda a fundamentar la brecha."],
-  25: ["¿Qué razón ofrece el mejor fundamento para elegir una teoría?", "Explica el fenómeno y encaja con el problema y el enfoque", "Es la teoría más citada por mis compañeros", "Apareció en la primera tesis que encontré", "La elección requiere pertinencia, coherencia y respaldo en literatura científica."],
-  26: ["Al estudiar un programa de capacitación, incluyes la experiencia previa para reducir explicaciones alternativas. ¿Qué función cumple?", "Variable de control", "Variable dependiente", "Intervención manipulada", "La experiencia previa se considera para controlar una posible fuente de confusión."],
-  27: ["Pasas de la idea abstracta de satisfacción a indicadores y procedimientos de medición. ¿Cómo se llama ese proceso?", "Operacionalización", "Triangulación", "Muestreo", "La operacionalización conecta el concepto teórico con observaciones o mediciones concretas."],
-  30: ["Antes de recolectar datos quieres comprobar que problema, objetivos, hipótesis y método encajan. ¿Qué matriz usas?", "De consistencia", "De operacionalización", "De categorización", "La matriz de consistencia permite revisar la coherencia lógica del estudio."],
-  32: ["Encuentras una asociación significativa entre dos variables medidas el mismo día. ¿Qué afirmación puedes defender?", "Las variables están asociadas en los datos", "La primera variable causa la segunda", "Se descartaron todas las variables de confusión", "Para defender causalidad hace falta más evidencia, incluida la precedencia temporal y el control de explicaciones alternativas."],
-  33: ["La dirección elige sin sorteo qué método se aplica a cada una de dos aulas ya formadas. Comparas los resultados. ¿Qué diseño encaja?", "Cuasiexperimental", "Experimental con asignación aleatoria", "Observacional sin intervención", "El equipo interviene y compara grupos preexistentes sin asignación aleatoria completa."],
-  34: ["Evalúas a los mismos estudiantes al inicio, a mitad y al final del semestre para estudiar cambios. ¿Qué diseño usas?", "Longitudinal", "Transversal", "Experimental con asignación aleatoria", "Las mediciones en distintos momentos permiten examinar la evolución."],
-  36: ["De la población accesible, seleccionas a 120 trabajadores que participarán en el estudio. ¿Cómo se llama ese grupo?", "Muestra", "Universo", "Población completa", "La muestra es el subconjunto seleccionado para el estudio."],
-  37: ["Seleccionas personas al azar y conoces la probabilidad positiva de inclusión de cada unidad. ¿Qué muestreo usaste?", "Probabilístico", "Por conveniencia", "Por cuotas", "En el muestreo probabilístico las probabilidades de selección son conocidas y no nulas."],
-  38: ["Dos equipos estudian la misma población, pero uno necesita detectar un efecto más pequeño. ¿Qué decisión deben revisar?", "El tamaño muestral necesario para la potencia prevista", "El cuartil de la revista", "El orden de las referencias", "El cálculo muestral depende, entre otros factores, del tamaño del efecto y la potencia buscada."],
-  39: ["En nuevas entrevistas ya no aparecen categorías ni significados sustancialmente nuevos para tu pregunta. ¿Qué evalúas?", "Saturación de información", "Potencia estadística", "Margen de error", "Se evalúa el aporte de la información nueva en relación con el propósito y el diseño."],
-  40: ["Una tesis cualitativa incluye ocho participantes. ¿Qué necesitas para valorar si son suficientes?", "Objetivos, selección, riqueza de datos y profundidad del análisis", "Solo el porcentaje que representan de la población", "Un mínimo universal de treinta participantes", "La suficiencia depende del diseño y de la evidencia que aportan los casos."],
-  41: ["En una entrevista semiestructurada, ¿qué función cumple la guía escrita de preguntas?", "Instrumento", "Técnica", "Procedimiento completo", "La entrevista es la técnica. La guía es la herramienta concreta utilizada al aplicarla."],
-  44: ["Aplicas un cuestionario a un grupo similar al de tu estudio para detectar preguntas confusas antes del trabajo principal. ¿Qué realizaste?", "Prueba piloto", "Juicio de expertos", "Revisión sistemática", "La prueba piloto permite detectar dificultades de comprensión y de aplicación."],
-  46: ["Calculas la mediana y los porcentajes de los datos observados para resumirlos. ¿Qué estadística empleas?", "Descriptiva", "Inferencial", "Un contraste de hipótesis", "La estadística descriptiva organiza y resume los datos observados."],
-  48: ["Comparas entrevistas, observaciones y documentos sobre el mismo fenómeno. ¿Qué procedimiento aplicas?", "Triangulación", "Codificación", "Categorización", "La triangulación contrasta fuentes o perspectivas para enriquecer el análisis."],
-  49: ["Interpretas un hallazgo, lo contrastas con otro estudio y explicas sus limitaciones. ¿En qué sección estás?", "Discusión", "Resultados", "Recomendaciones", "La discusión interpreta los hallazgos y los relaciona con teorías y estudios previos."]
-};
+    const deck = JSON.parse(document.getElementById("deck-data").textContent);
+const topics = [["all", "Todos los temas"], ...deck.blocks.map(block => [block.id, block.short])];
+const challenges = Object.fromEntries(deck.cards.map(card => [card.id, card.quiz]));
+let examIds = [];
+let examIndex = 0;
+let examAnswers = new Map();
+let reviewingMistakes = false;
+
+function shuffledCopy(values) {
+  const list = [...values];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+function startExam(missed) {
+  reviewingMistakes = Boolean(missed);
+  const ids = missed || deck.blocks.map(block => {
+    const pool = deck.cards.filter(card => card.block === block.id);
+    const pending = pool.filter(card => !state.solvedChallenges.includes(card.id));
+    const choices = pending.length ? pending : pool;
+    return choices[Math.floor(Math.random() * choices.length)].id;
+  });
+  examIds = shuffledCopy(ids);
+  examIndex = 0;
+  examAnswers = new Map();
+  presentCase(examIds[0], true);
+}
+
+function renderExamTrack() {
+  const track = get("exam-track");
+  track.replaceChildren();
+  for (const [index, id] of examIds.entries()) {
+    const segment = document.createElement("span");
+    segment.className = "step";
+    if (examAnswers.has(id)) segment.dataset.state = examAnswers.get(id) ? "known" : "review";
+    else segment.dataset.active = index === examIndex;
+    track.append(segment);
+  }
+}
 
 function openChallenge() {
-  if (!current || flipped) return;
+  if (current && !flipped) presentCase(current.id, false);
+}
+
+function presentCase(id, exam) {
   const dialog = get("quiz");
-  const [prompt, correct, second, third] = challenges[current.id];
-  const choices = [correct, second, third];
-  for (let i = choices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [choices[i], choices[j]] = [choices[j], choices[i]];
-  }
-  get("quiz-prompt").textContent = prompt;
-  get("quiz-feedback").textContent = "";
-  dialog.dataset.solved = "false";
-  get("quiz-options").replaceChildren();
-  for (const [i, choice] of choices.entries()) {
+  const [prompt, correct, second, third, explanation] = challenges[id];
+  get("exam-result").hidden = true;
+  get("quiz-title").textContent = exam
+    ? (reviewingMistakes ? "Repaso" : "Simulacro") + " · " + (examIndex + 1) + " de " + examIds.length
+    : "Caso práctico";
+  get("exam-track").hidden = !exam;
+  if (exam) renderExamTrack();
+  const feedback = get("quiz-feedback");
+  feedback.textContent = "";
+  const question = get("quiz-prompt");
+  question.hidden = false;
+  question.textContent = prompt;
+  get("quiz-reveal").hidden = exam;
+  const next = get("exam-next");
+  next.hidden = true;
+  next.textContent = examIndex + 1 === examIds.length ? "Ver resultado" : "Siguiente caso →";
+  const options = get("quiz-options");
+  options.replaceChildren();
+  options.hidden = false;
+  let locked = false;
+  shuffledCopy([correct, second, third]).forEach((choice, index) => {
     const option = document.createElement("button");
     option.type = "button";
-    option.dataset.letter = "ABC"[i];
+    option.dataset.letter = String(index + 1);
     option.textContent = choice;
-    option.addEventListener("click", () => answerChallenge(option, choice === correct));
-    get("quiz-options").append(option);
-  }
-  dialog.showModal();
-  get("quiz-options").firstElementChild.focus({ preventScroll: true });
+    option.setAttribute("aria-keyshortcuts", String(index + 1));
+    option.addEventListener("click", () => {
+      if (locked || option.dataset.result) return;
+      const hit = choice === correct;
+      locked = exam || hit;
+      option.dataset.result = hit ? "correct" : "incorrect";
+      option.setAttribute("aria-disabled", "true");
+      if (locked) {
+        for (const other of options.children) {
+          other.setAttribute("aria-disabled", "true");
+          if (other.textContent === correct) other.dataset.result = "correct";
+        }
+      }
+      feedback.dataset.result = option.dataset.result;
+      feedback.textContent = (hit ? "¡Acertaste! " : exam ? "Revisa la opción marcada con ✓. " : "Prueba otra opción. ") + explanation;
+      if (hit && !state.solvedChallenges.includes(id)) {
+        state.solvedChallenges.push(id);
+        renderProgress();
+        saveState();
+      }
+      if (exam) {
+        examAnswers.set(id, hit);
+        renderExamTrack();
+        next.hidden = false;
+        next.focus({ preventScroll: true });
+        if (next.getBoundingClientRect().bottom > dialog.getBoundingClientRect().bottom) {
+          next.scrollIntoView({ block: "nearest" });
+        }
+      }
+      playTone(hit ? "known" : "review");
+    });
+    options.append(option);
+  });
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  options.firstElementChild.focus({ preventScroll: true });
   playTone("hint");
 }
 
-function answerChallenge(option, correct) {
-  if (option.dataset.result || get("quiz").dataset.solved === "true") return;
-  option.dataset.result = correct ? "correct" : "incorrect";
-  option.setAttribute("aria-disabled", "true");
-  const feedback = get("quiz-feedback");
-  feedback.dataset.result = option.dataset.result;
-  if (correct) {
-    get("quiz").dataset.solved = "true";
-    for (const choice of get("quiz-options").children) choice.setAttribute("aria-disabled", "true");
-    if (!state.solvedChallenges.includes(current.id)) {
-      state.solvedChallenges.push(current.id);
-      renderProgress();
-      saveState();
-    }
-    feedback.textContent = "✓ ¡Acertaste! " + challenges[current.id][4];
-  } else {
-    feedback.textContent = "Prueba otra opción. " + challenges[current.id][4];
+function finishExam() {
+  const score = [...examAnswers.values()].filter(Boolean).length;
+  const total = examIds.length;
+  const perfect = score === total;
+  get("quiz-title").textContent = reviewingMistakes ? "Resultado del repaso" : "Resultado del simulacro";
+  get("quiz-prompt").hidden = true;
+  get("quiz-feedback").textContent = "";
+  get("quiz-options").replaceChildren();
+  get("quiz-options").hidden = true;
+  get("exam-next").hidden = true;
+  get("exam-result").hidden = false;
+  get("score").textContent = score + " de " + total + (score === 1 ? " acierto" : " aciertos");
+  get("score-copy").textContent = perfect ? "¡Pleno! Prueba otra serie de casos." : "Puedes repetir solo los casos que fallaste.";
+  const list = get("results-list");
+  list.replaceChildren();
+  for (const id of examIds) {
+    const card = cardById.get(id);
+    const row = document.createElement("div");
+    row.className = examAnswers.get(id) ? "hit" : "miss";
+    const name = document.createElement("span");
+    name.textContent = (examAnswers.get(id) ? "✓ " : "× ") + card.term;
+    const ref = document.createElement("small");
+    const topicNumber = deck.blocks.findIndex(block => block.id === card.block) + 1;
+    ref.textContent = String(topicNumber).padStart(2, "0") + " · " + slideLabel(card);
+    ref.title = deck.blocks[topicNumber - 1].title;
+    row.append(name, ref);
+    list.append(row);
   }
-  playTone(correct ? "known" : "review");
+  if (!reviewingMistakes) {
+    state.lastExam = score;
+    renderProgress();
+    saveState();
+  }
+  get("review-missed").hidden = perfect;
+  get("quiz").scrollTop = 0;
+  get(perfect ? "retry" : "review-missed").focus({ preventScroll: true });
+  if (perfect && state.motion3d && !reducedMotion.matches) launchConfetti();
+  else playTone("round");
+}
+
+// Draw each module as a small isometric board. The board is also the matching achievement.
+const chipIcons = {
+  I: ["M-47 -30 H35 L23 -42 M35 -30 L23 -18 M-47 0 H48 M-47 30 H35 L23 18 M35 30 L23 42", "M-30 -40 H-13 V-21 H-30 Z M-8 -10 H9 V9 H-8 Z M-38 20 H-21 V39 H-38 Z"],
+  II: ["M-45 -22 H44 L27 -40 M44 -22 L27 -4 M-45 21 H44 L27 3 M44 21 L27 39"],
+  III: ["M-43 -6 A44 44 0 0 1 39 -20 L39 -42 M39 -20 H17 M43 6 A44 44 0 0 1 -39 20 L-39 42 M-39 20 H-17"],
+  IV: ["M-39 -35 H-5 M-39 -35 V41 H37 V5 M-22 -2 L-5 14 L45 -37"],
+  V: ["M-52 -31 H52 V33 H-52 Z M-48 -26 L0 7 L48 -26"],
+  VI: ["M-26 -7 V-24 A26 26 0 0 1 26 -24 V-7 M-39 -7 H39 V43 H-39 Z M0 13 V25"],
+  VII: ["M0 -19 V0 M-36 20 V0 H36 V20 M-13 -45 H13 V-19 H-13 Z M-49 20 H-23 V46 H-49 Z M23 20 H49 V46 H23 Z"]
+};
+const chipColors = { I: 171, II: 199, III: 93, IV: 38, V: 191, VI: 327, VII: 229 };
+
+function paintToken(block, canvas = get("token-art")) {
+  if (canvas.dataset.block === block) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const hue = chipColors[block];
+  canvas.dataset.block = block;
+  if (canvas.id === "token-art") stack.style.setProperty("--topic-hue", hue);
+  const tint = (lightness, alpha = 1) => "hsl(" + hue + " 94% " + lightness + "% / " + alpha + ")";
+  const scale = canvas.width / 400;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.clearRect(0, 0, 400, 400);
+  ctx.translate(200, 201);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  const project = (x,y,z) => [(x-y) * .915, (x+y) * .482 - z];
+  function wire(coords, stroke, width = 1, fill = null) {
+    ctx.beginPath();
+    for (const [i, pt] of coords.entries()) {
+      const [x,y] = project(...pt);
+      if (i === 0) ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+    if (fill) {
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+  }
+  function pad(x,y,z,r,color) {
+    ctx.beginPath();
+    ctx.ellipse(...project(x,y,z),r,r*.54,0,0,Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  function slab(radius, z, depth, top, edge, left, right) {
+    const r = radius;
+    const bottom = z - depth;
+    wire([[-r,r,z],[r,r,z],[r,r,bottom],[-r,r,bottom]],edge,1.15,left);
+    wire([[r,r,z],[r,-r,z],[r,-r,bottom],[r,r,bottom]],edge,1.15,right);
+    wire([[-r,-r,z],[r,-r,z],[r,r,z],[-r,r,z],[-r,-r,z]],edge,1.5,top);
+  }
+  function arrayOfPins(z) {
+    for (let n = -69; n <= 69; n += 12) {
+      const shade = (n + 69) % 36 === 0 ? "#ffc48a" : "#b2754e";
+      wire([[n,77,z],[n,88,z],[n,88,z-10],[n,95,z-10]],"#382820",6);
+      wire([[n,77,z],[n,88,z],[n,88,z-10],[n,95,z-10]],shade,3.5);
+      wire([[77,n,z],[88,n,z],[88,n,z-10],[95,n,z-10]],"#33221c",6);
+      wire([[77,n,z],[88,n,z],[88,n,z-10],[95,n,z-10]],shade,3.5);
+    }
+  }
+  const glass = ctx.createLinearGradient(-100,-110,120,80);
+  glass.addColorStop(0,tint(40));
+  glass.addColorStop(.48,tint(19));
+  glass.addColorStop(1,"#0c2029");
+  // Traces fan out from the four sides of the base.
+  for (let i = -3; i <= 3; i++) {
+    for (const dir of [-1,1]) {
+      const t = i * 18;
+      const end = dir * (143 + (3 - Math.abs(i)) * 11);
+      const ink = i % 2 ? tint(56,.5) : "#d78b5485";
+      for (const transpose of [false,true]) {
+        const coords = [[dir*84,t,-52],[dir*111,t,-52],[dir*123,t+i*5,-52],[end,t+i*5,-52]];
+        if (transpose) for (const p of coords) [p[0],p[1]] = [p[1],p[0]];
+        wire(coords,ink,1.2);
+        pad(...coords[3],3,ink);
+      }
+    }
+  }
+  ctx.shadowColor = tint(55,.38);
+  ctx.shadowBlur = 20*scale;
+  slab(97,-39,13,"#143740",tint(51,.7),"#0a141e","#10232e");
+  ctx.shadowBlur = 0;
+  slab(97,-36,3,"#15323a",tint(58),"#458797","#215157");
+  for (let n = -87; n < 95; n += 13) {
+    pad(n,91,-36,2.2,"#e59756");
+    pad(91,n,-36,2.2,"#fac690");
+  }
+  slab(82,-23,12,"#224352","#648996","#233044","#142131");
+  arrayOfPins(-21);
+  slab(80,-16,6,"#182431",tint(42),"#10212a","#0e1a23");
+  slab(68,-12,4,glass,tint(62),tint(47),tint(24));
+  for (const sx of [-1,1]) {
+    for (const sy of [-1,1]) {
+      const x = sx*69, y = sy*69;
+      wire([[x,y,-8],[x,y,35]],tint(66,.52),1.5);
+      pad(x,y,-10,4,tint(80));
+    }
+  }
+  // Floating processor lid with chamfer lines, contacts and module glyph.
+  ctx.shadowBlur = 17*scale;
+  ctx.shadowColor = tint(62,.52);
+  slab(77,30,6,"#133942",tint(66),tint(61),tint(40));
+  ctx.shadowBlur = 0;
+  slab(78,49,18,"#1b3442","#587282","#32485a","#152636");
+  for (let n = -65; n < 66; n+=9) {
+    wire([[n,78,44],[n,78,36]],"#0e1924",4);
+    wire([[78,n,44],[78,n,36]],"#080f19",4);
+  }
+  for (let n = 27; n < 60; n+=10) wire([[78,n,43],[78,n,39]],"#ff9947",4);
+  slab(78,53,4,glass,tint(71),"#90aebb","#395768");
+  slab(67,55,2,"#0c2029",tint(78,.8),tint(32),tint(39));
+  for (let k = -57; k <= 57; k += 9) {
+    wire([[k,-63,56],[k,63,56]],tint(67,.095),.85);
+    wire([[-63,k,56],[63,k,56]],tint(67,.095),.85);
+  }
+  ctx.save();
+  ctx.transform(.915,.482,-.915,.482,0,-56);
+  ctx.shadowBlur = 11*scale;
+  ctx.shadowColor = tint(65);
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = tint(81);
+  const [outline, solid] = chipIcons[block];
+  ctx.stroke(new Path2D(outline));
+  if (solid) { ctx.fillStyle = "#ffac65"; ctx.fill(new Path2D(solid)); }
+  ctx.restore();
+  for (const x of [-72,72]) for (const y of [-72,72]) pad(x,y,54,2.6,"#fce2bf");
 }
 
 function renderFocus() {
   document.body.classList.toggle("focus-mode", state.focusMode);
   get("focus-mode").setAttribute("aria-pressed", state.focusMode);
   get("focus-label").textContent = state.focusMode ? "Salir de foco" : "Foco";
-}
-
-// A minted study token, with a different engraved symbol and foil tint for each block.
-const tokenThemes = {
-  I:    [278, "M-47 0 Q0 -46 47 0 Q0 46 -47 0 Z M13 0 A13 13 0 1 1 -13 0 A13 13 0 1 1 13 0"],
-  II:   [206, "M34 0 A34 34 0 1 1 -34 0 A34 34 0 1 1 34 0 M14 0 A14 14 0 1 1 -14 0 A14 14 0 1 1 14 0 M0 0 L40 -40"],
-  III:  [332, "M-27 35 V-32 M-26 -31 Q-8 -44 6 -30 T34 -28 V5 Q20 15 4 3 T-26 6"],
-  IV:   [199, "M14 -12 A25 25 0 1 1 -36 -12 A25 25 0 1 1 14 -12 M9 7 L39 38"],
-  V:    [255, "M0 -20 Q-18 -32 -38 -23 V24 Q-18 14 0 29 Q18 14 38 24 V-23 Q18 -32 0 -20 Z M0 -20 V29"],
-  VI:   [159, "M-35 -29 H35 V29 H-35 Z M-12 -29 V29 M12 -29 V29 M-35 -8 H35 M-35 11 H35"],
-  VII:  [302, "M-5 -37 H5 V-22 H-5 Z M0 -22 V-3 M-29 14 V-3 H29 V14 M-38 14 H-20 V32 H-38 Z M20 14 H38 V32 H20 Z"],
-  VIII: [226, "M10 -20 A10 10 0 1 1 -10 -20 A10 10 0 1 1 10 -20 M-22 27 Q-22 -6 0 -6 Q22 -6 22 27 Z M22 -17 Q39 -21 35 -7 M29 3 Q47 3 46 24"],
-  IX:   [172, "M-26 -32 H26 V32 H-26 Z M-17 -14 L-12 -9 L-5 -19 M3 -14 H16 M-17 7 L-12 12 L-5 2 M3 7 H16"],
-  X:    [312, "M-34 -29 V29 H39 M-22 16 L-6 -6 L7 1 L31 -26 M18 -26 H31 V-13"]
-};
-
-function paintToken(block, canvas = get("token-art")) {
-  if (canvas.dataset.block === block) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const [hue, symbol] = tokenThemes[block];
-  canvas.dataset.block = block;
-  if (canvas.id === "token-art") stack.style.setProperty("--topic-hue", hue);
-  const color = (s, l, shift = 0) => "hsl(" + (hue + shift) + " " + s + "% " + l + "%)";
-  const tau = 2 * Math.PI;
-  ctx.resetTransform();
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.translate(210, 207);
-  ctx.rotate(-.20);
-  ctx.scale(.88, .97);
-  function outline(radius, y) {
-    ctx.beginPath();
-    for (let i = 0; i < 12; i++) {
-      const angle = tau * i / 12 - Math.PI / 12;
-      const x = Math.cos(angle) * radius;
-      const py = Math.sin(angle) * radius + y;
-      if (i) ctx.lineTo(x, py);
-      else ctx.moveTo(x, py);
-    }
-    ctx.closePath();
-  }
-  const rim = ctx.createLinearGradient(-110, -130, 100, 138);
-  for (const [stop, shade] of [[0, "#d8ffff"], [.17, color(70, 68)], [.29, "#5a497a"],
-    [.48, "#fff0dc"], [.55, "#89d7e9"], [.71, color(70, 55)], [1, "#fbdbba"]]) rim.addColorStop(stop, shade);
-  for (let depth = 15; depth >= 0; depth -= 3) {
-    outline(149, depth);
-    ctx.fillStyle = depth ? color(29, 24 + (depth % 6) * 3) : rim;
-    ctx.fill();
-  }
-  outline(137, 0);
-  ctx.fillStyle = "#282539";
-  ctx.fill();
-  outline(130, 0);
-  const enamel = ctx.createLinearGradient(-115, -110, 85, 135);
-  for (const [stop, shade] of [[0, color(37, 42)], [.27, color(43, 20)], [.69, color(40, 28)], [1, color(42, 58)]]) enamel.addColorStop(stop, shade);
-  ctx.fillStyle = enamel;
-  ctx.fill();
-  ctx.strokeStyle = rim;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.save();
-  ctx.clip();
-  ctx.strokeStyle = "#e9d7ff17";
-  ctx.lineWidth = 1;
-  for (let y = -145; y <= 145; y += 6) {
-    ctx.beginPath();
-    ctx.moveTo(-140, y);
-    ctx.bezierCurveTo(-62, y - 25, 67, y + 32, 140, y - 47);
-    ctx.stroke();
-  }
-  ctx.restore();
-  for (let i = 0; i < 60; i++) {
-    const angle = tau * i / 60;
-    const r = i % 5 === 0 ? 103 : 110;
-    ctx.beginPath();
-    ctx.moveTo(r * Math.cos(angle), r * Math.sin(angle));
-    ctx.lineTo(116 * Math.cos(angle), 116 * Math.sin(angle));
-    ctx.lineWidth = i % 5 === 0 ? 3 : 1.3;
-    ctx.strokeStyle = i % 5 === 0 ? "#f8e5ff" : "#c7b5dbb3";
-    ctx.stroke();
-  }
-  ctx.strokeStyle = rim;
-  for (const radius of [94, 89]) {
-    ctx.lineWidth = radius === 94 ? 2.4 : 1;
-    ctx.beginPath(); ctx.arc(0, 0, radius, 0, tau); ctx.stroke();
-  }
-  ctx.save();
-  ctx.scale(1.45, 1.45);
-  const etching = new Path2D(symbol);
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ctx.strokeStyle = "#110c25"; ctx.lineWidth = 8;
-  ctx.translate(1.5, 3.5); ctx.stroke(etching);
-  ctx.translate(-1.5, -3.5); ctx.lineWidth = 5.7;
-  ctx.strokeStyle = rim; ctx.stroke(etching);
-  ctx.restore();
-  ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
-  ctx.fillStyle = "#e7e9ff"; ctx.fillText(block, 0, 78);
 }
 
 function refreshCollection() {
@@ -1229,7 +975,7 @@ function refreshCollection() {
       image.setAttribute("aria-hidden", "true");
       paintToken(block.id, image);
       const label = document.createElement("span");
-      label.textContent = block.id;
+      label.textContent = String(deck.blocks.indexOf(block) + 1).padStart(2, "0");
       token.append(image, label);
       token.addEventListener("click", () => {
         if (state.mode === "review") chooseMode("round");
@@ -1246,7 +992,7 @@ function refreshCollection() {
     const name = blockButtons.get(id).name;
     token.dataset.earned = earned;
     token.title = (earned ? "Insignia ganada" : "Insignia pendiente") + " · " + name;
-    token.setAttribute("aria-label", token.title + ". Estudiar este bloque.");
+    token.setAttribute("aria-label", token.title + ". Estudiar este tema.");
   }
 }
 
@@ -1265,6 +1011,9 @@ function showRoundRewards() {
 function updateMaskControl() {
   const mask = get("mask-toggle");
   const remaining = get("answer").querySelectorAll(".masked-term").length;
+  get("answer-term").textContent = remaining ? "Completa las claves" : current.term;
+  const code = get("answer").querySelector("pre");
+  if (code) code.hidden = remaining > 0;
   mask.hidden = !remaining && !get("answer").querySelector("strong");
   mask.setAttribute("aria-pressed", remaining > 0);
   mask.textContent = remaining ? "Revelar todas (" + remaining + ")" : "Tapar claves";
@@ -1301,6 +1050,17 @@ function hideTerms() {
 
 function initExtras() {
   renderFocus();
+  get("exam").addEventListener("click", () => startExam());
+  get("retry").addEventListener("click", () => startExam());
+  get("review-missed").addEventListener("click", () => startExam(examIds.filter(id => !examAnswers.get(id))));
+  get("exam-next").addEventListener("click", () => {
+    if (!examAnswers.has(examIds[examIndex])) return;
+    if (examIndex + 1 === examIds.length) finishExam();
+    else {
+      examIndex++;
+      presentCase(examIds[examIndex], true);
+    }
+  });
   get("mask-toggle").addEventListener("click", hideTerms);
   get("collection").addEventListener("toggle", refreshCollection);
   get("focus-mode").addEventListener("click", () => {
@@ -1324,7 +1084,7 @@ function initExtras() {
   });
 }
 
-const storageKey = "mic-balotario-v1";
+const storageKey = "tcs-estudio-v1";
 const cardById = new Map(deck.cards.map(card => [card.id, card]));
 const originalOrder = [...cardById.keys()];
 const get = id => document.getElementById(id);
@@ -1386,6 +1146,7 @@ function loadState() {
     ratings: cleanRatings(originalOrder, saved?.ratings),
     solvedChallenges: originalOrder.filter(id => Array.isArray(saved?.solvedChallenges) && saved.solvedChallenges.includes(id)),
     focusMode: saved?.focusMode === true,
+    lastExam: Number.isInteger(saved?.lastExam) && saved.lastExam >= 0 && saved.lastExam <= deck.blocks.length ? saved.lastExam : null,
     motion3d: saved?.motion3d !== false,
     earnedBlocks: deck.blocks.filter(block =>
       (Array.isArray(saved?.earnedBlocks) && saved.earnedBlocks.includes(block.id)) ||
@@ -1442,7 +1203,7 @@ function buildTopics() {
     choice.className = "block-option";
     const index = document.createElement("span");
     index.className = "index";
-    index.textContent = id === "all" ? "▤" : id;
+    index.textContent = id === "all" ? "∞" : String(deck.blocks.findIndex(block => block.id === id) + 1).padStart(2, "0");
     index.setAttribute("aria-hidden", "true");
     const label = document.createElement("span");
     label.textContent = name;
@@ -1486,11 +1247,20 @@ function renderStudy(preferredId = state.currentId, announce = true) {
   if (current) {
     const position = sequence.indexOf(current.id);
     const block = deck.blocks.find(item => item.id === current.block);
-    get("block-label").textContent = "Bloque " + block.id + " · " + block.title;
+    get("block-label").textContent = block.title;
+    get("reference").textContent = slideLabel(current);
+    get("answer-reference").textContent = slideLabel(current);
+    const source = get("extra-source");
+    source.hidden = !current.source;
+    if (current.source) {
+      source.textContent = current.source[0] + " ↗";
+      source.href = current.source[1];
+    }
     get("card-count").textContent = (position + 1) + " de " + sequence.length;
     get("question").textContent = current.question;
     paintToken(current.block);
-    get("question").classList.toggle("long", current.question.length > 130);
+    get("question").classList.toggle("medium", current.question.length > 78);
+    get("question").classList.toggle("long", current.question.length > 106);
     buttons.previous.disabled = position === 0;
     buttons.next.disabled = position === sequence.length - 1;
     renderAnswer(current);
@@ -1508,7 +1278,7 @@ function renderStudy(preferredId = state.currentId, announce = true) {
     if (announce) get("card-announcement").textContent = "Ronda completa. " + mastered + ". " + toReview + ".";
   } else {
     const message = state.block === "all" ? "Aquí aparecen las tarjetas que marques para repasar."
-      : "No tienes tarjetas por repasar en este bloque.";
+      : "No tienes tarjetas por repasar en este tema.";
     get("empty-copy").textContent = message;
     if (announce) get("card-announcement").textContent = message;
   }
@@ -1541,8 +1311,9 @@ function renderProgress() {
   get("progress-bar").max = deck.cards.length;
   get("progress-bar").value = mastered;
   get("streak-count").textContent = state.streak;
-  get("best").textContent = "Mejor racha " + state.best;
-  get("challenge-total").textContent = "Retos resueltos " + state.solvedChallenges.length + "/" + originalOrder.length;
+  get("best").textContent = "Récord de racha · " + state.best;
+  get("challenge-total").textContent = "Casos resueltos · " + state.solvedChallenges.length + "/" + originalOrder.length;
+  get("exam").querySelector("small").textContent = state.lastExam === null ? "7 casos · Uno por tema" : "Último intento · " + state.lastExam + "/7";
   refreshCollection();
   buttons.review.textContent = reviewCount ? "Repasar " + reviewCount : "Repasar";
   for (const [id, entry] of blockButtons) {
@@ -1556,70 +1327,31 @@ function renderProgress() {
   }
 }
 
+function slideLabel(card) {
+  return (/^\d+$/.test(card.pages) ? "Diap. " : "Diaps. ") + card.pages;
+}
+
 function renderAnswer(card) {
-      const container = get("answer");
-      container.replaceChildren();
-      const phrases = emphasis[card.id] || [];
-      const escaped = phrases.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-      const matchTerms = escaped.length
-        ? new RegExp("(?<![\\p{L}\\p{N}])(" + escaped.join("|") + ")(?![\\p{L}\\p{N}])", "giu")
-        : null;
-
-      function addText(parent, text) {
-        if (!matchTerms) {
-          parent.textContent = text;
-          return;
-        }
-        const pieces = text.split(matchTerms);
-        pieces.forEach((piece, index) => {
-          if (!piece) return;
-          if (index % 2 === 0) {
-            parent.append(piece);
-          } else {
-            const highlight = document.createElement("strong");
-            highlight.textContent = piece;
-            parent.append(highlight);
-          }
-        });
+  const answer = get("answer");
+  answer.replaceChildren();
+  for (const line of card.a) {
+    const paragraph = document.createElement("p");
+    line.split("**").forEach((part, index) => {
+      if (index % 2 === 0) paragraph.append(part);
+      else {
+        const strong = document.createElement("strong");
+        strong.textContent = part;
+        paragraph.append(strong);
       }
-
-      let list = null;
-      for (const part of card.answer) {
-        if (part.type === "bullet") {
-          if (!list) {
-            list = document.createElement("ul");
-            container.append(list);
-          }
-          const item = document.createElement("li");
-          addText(item, part.text);
-          list.append(item);
-          continue;
-        }
-        list = null;
-        if (part.type === "table") {
-          const definitions = document.createElement("dl");
-          for (const [label, text] of part.rows.slice(1)) {
-            const row = document.createElement("div");
-            const term = document.createElement("dt");
-            const definition = document.createElement("dd");
-            term.textContent = label;
-            addText(definition, text);
-            row.append(term, definition);
-            definitions.append(row);
-          }
-          container.append(definitions);
-          continue;
-        }
-        const lines = part.text.length > 210
-          ? part.text.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ«¿])/u)
-          : [part.text];
-        for (const line of lines) {
-          const paragraph = document.createElement("p");
-          addText(paragraph, line);
-          container.append(paragraph);
-        }
-      }
-    }
+    });
+    answer.append(paragraph);
+  }
+  if (card.code) {
+    const snippet = document.createElement("pre");
+    snippet.textContent = card.code;
+    answer.append(snippet);
+  }
+}
 
 function setFace(showAnswer, animate = false) {
   const from = turnAnimation ? Number(turnAnimation.currentTime) : (flipped ? flipDuration : 0);
@@ -1734,9 +1466,7 @@ function toggleHint() {
   const showing = copy.hidden;
   copy.hidden = !showing;
   buttons.hint.setAttribute("aria-expanded", showing);
-  const terms = emphasis[current.id];
-  const briefTerms = terms.filter(term => term.length <= 44).slice(0, 2);
-  copy.textContent = showing ? (briefTerms.join(" · ") || terms[0]) : "";
+  copy.textContent = showing ? current.hint : "";
   if (showing) playTone("hint");
 }
 
@@ -1797,7 +1527,7 @@ function shuffle() {
     renderStudy(null);
   }
   if (current) enterCard(1);
-  notify(state.shuffled ? "Tarjetas mezcladas" : "Orden del balotario");
+  notify(state.shuffled ? "Tarjetas mezcladas" : "Orden de las diapositivas");
 }
 
 function grade(rating) {
@@ -2159,7 +1889,7 @@ renderSound();
 renderStudy(state.currentId, false);
 
 stack.addEventListener("click", event => {
-  if (event.target.closest("button") || performance.now() < suppressClickUntil) return;
+  if (event.target.closest("button, a") || performance.now() < suppressClickUntil) return;
   if (document.getSelection()?.isCollapsed !== false) flipCard();
 });
 stack.addEventListener("pointerdown", beginDrag);
@@ -2216,7 +1946,12 @@ document.addEventListener("keydown", event => {
     launchConfetti();
     return;
   }
-  if (get("quiz").open) return;
+  if (get("quiz").open) {
+    if (!event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey && /^[123]$/.test(event.key)) {
+      get("quiz-options").children[Number(event.key) - 1]?.click();
+    }
+    return;
+  }
   if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented
     || event.target.matches("select, input, textarea, summary, [contenteditable]") || !current) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
